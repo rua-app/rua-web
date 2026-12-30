@@ -45,3 +45,9 @@ api:verificar, check e test:coverage aprovados com 14 testes e 91,04% das linhas
 Em revisão. Dependências integradas na main (FRONT-02 e FRONT-05). Login por credenciais, restauração por aba, área conforme perfil, rotação serializada do par JWT e descarte de consultas e requisições privadas.
 
 api:verificar, check e test:coverage passaram com 18 testes e 82,08% das linhas. MSW cobriu credenciais inválidas, renovação concorrente, revogação, expiração e troca de conta. Edge com respostas simuladas confirmou acesso direto restrito, retorno ao login, recarga e os quatro perfis. Backend 8012e8a. Autenticação Bearer sem cookie de sessão ou desafio CSRF nessas operações. A imagem de acesso foi extraída do protótipo D2. Sem validação de credenciais contra servidor real nesta etapa.
+
+## FRONT-07 — Cadastro do cidadão
+
+Em revisão. Dependências integradas na main (FRONT-06). Formulário com React Hook Form e Zod, pesquisa paginada de municípios e retorno ao login após criação.
+
+api:verificar, check e test:coverage aprovados com 22 testes e 81,69% das linhas. Simulações de e-mail recusado, município inválido, falha de rede e duplo envio. Edge com Django 8012e8a e PostgreSQL 18 isolados confirmou consulta municipal 200, cadastro 201, login 200, perfil 200 antes e após recarga e saída 204. Teste integrado em cópia temporária do backend, sem alteração no repositório ou no banco do proprietário. Confirma também o fluxo real da FRONT-06.

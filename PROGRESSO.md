@@ -21,3 +21,9 @@ Entregues SPA com React, TypeScript estrito, Vite, React Router em Data Mode, Ta
 Em revisão. Dependências integradas na main (FRONT-01, PR #1). Cliente tipado com openapi-fetch, TanStack Query, proxy de desenvolvimento e verificação dos tipos na CI.
 
 pnpm check e pnpm test:coverage passaram com 7 testes e 79,31% das linhas. MSW validou paginação, saúde, erros de campo, HTML e cancelamento. A geração repetida manteve o hash e api:verificar rejeitou uma alteração controlada antes da regeneração. Contrato de rua-monolito 8012e8a. O esquema não contém gestão de usuários nem auditoria. A versão do TypeScript passou para 5.9.3 para atender ao requisito do openapi-typescript 7.13.0, mantendo strict.
+
+## FRONT-03 — Fundamentos visuais e temas
+
+Em revisão. Dependências integradas na main (FRONT-01). Variáveis semânticas, escala de tipografia Inter, espaçamento, foco e seletor de tema persistente.
+
+pnpm api:verificar, check e test:coverage passaram com 8 testes e 88% das linhas. Edge em 360 e 1366 px confirmou seleção após recarga, preferência do sistema e redução de movimento. Contraste mínimo medido nos textos e foco da 404 de 5,16:1 no claro e 8,40:1 no escuro. Referências D34 e rua-ideia.png. Sem contrato de API. Se o armazenamento for bloqueado, a escolha vale na página atual.

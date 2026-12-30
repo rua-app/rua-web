@@ -9,8 +9,8 @@ Os números de dependências referem-se a tarefas FRONT. Intervalos incluem os e
 | FRONT-01 | Base do projeto e fluxo SDD         | 5      | nenhuma tarefa        | Integrada  | [#1](https://github.com/rua-app/rua-web/pull/1) |
 | FRONT-02 | Contrato OpenAPI e cliente HTTP     | 5      | 01                    | Integrada  | [#2](https://github.com/rua-app/rua-web/pull/2) |
 | FRONT-03 | Fundamentos visuais e temas         | 6      | 01                    | Integrada  | [#3](https://github.com/rua-app/rua-web/pull/3) |
-| FRONT-04 | Componentes acessíveis              | 6      | 03                    | Em revisão | —                                               |
-| FRONT-05 | Layouts e navegação responsiva      | 7      | 04                    | Planejada  | —                                               |
+| FRONT-04 | Componentes acessíveis              | 6      | 03                    | Integrada  | [#4](https://github.com/rua-app/rua-web/pull/4) |
+| FRONT-05 | Layouts e navegação responsiva      | 7      | 04                    | Em revisão | —                                               |
 | FRONT-06 | Login, sessão e saída               | 7      | 02, 05                | Planejada  | —                                               |
 | FRONT-07 | Cadastro do cidadão                 | 8      | 06                    | Planejada  | —                                               |
 | FRONT-08 | Início do cidadão                   | 8      | 06                    | Planejada  | —                                               |

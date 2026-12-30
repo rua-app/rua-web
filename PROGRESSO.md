@@ -33,3 +33,9 @@ pnpm api:verificar, check e test:coverage passaram com 8 testes e 88% das linhas
 Em revisão. Dependências integradas na main (FRONT-03). Botao, Campo, Dialogo e Estado em React, com composição inspirada no shadcn/ui, diálogo Radix e ícones Lucide.
 
 api:verificar, check e test:coverage aprovados com 12 testes e 90,32% das linhas. Testing Library cobriu tabulação, descrição do erro, Escape, foco e clique duplo. O axe no Edge não apontou violações no diálogo de demonstração. Foco visível de 3 px e retorno ao acionador confirmados. O jsdom não implementa canvas para a análise de contraste do axe. O teste complementar no Edge usou uma montagem temporária sem rota de produção.
+
+## FRONT-05 — Layouts e navegação responsiva
+
+Em revisão. Dependências integradas na main (FRONT-04). Estrutura de acesso e estrutura interna para Cidadão e Gestão, navegação adaptável com NavLink, link de salto e rotas sob demanda.
+
+api:verificar, check e test:coverage aprovados com 14 testes e 91,04% das linhas. Teclado, retorno pelo histórico e área útil verificados em cenários de teste. Edge em 360, 768 e 1440 px com zoom CSS de 100% e 200%. Os destinos das capturas são cenários de teste. A FRONT-06 vincula a navegação à sessão. Nenhuma permissão inferida dos protótipos.

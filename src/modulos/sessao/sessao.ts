@@ -25,6 +25,18 @@ export function useSessao() {
   return useSyncExternalStore(assinar, () => estado);
 }
 
+export async function atualizarPerfil(body: components["schemas"]["Edicao"]) {
+  const sessao = atual;
+  const anterior = estado.conta;
+  const { data } = await clientePrivado().PATCH("/api/v1/contas/eu/", { body });
+  if (!data || atual !== sessao || anterior?.id !== data.id)
+    throw new Error("Sessão alterada");
+  const mudou = anterior.prefeitura?.id !== data.prefeitura?.id;
+  if (mudou) consultas.clear();
+  publicar({ conta: data });
+  return mudou;
+}
+
 function guardar(tokens?: Tokens) {
   try {
     if (tokens) sessionStorage.setItem(chave, JSON.stringify(tokens));

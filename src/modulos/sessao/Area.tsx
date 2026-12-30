@@ -1,5 +1,5 @@
 import { Navigate } from "react-router";
-import { Home } from "lucide-react";
+import { Home, User } from "lucide-react";
 import { EstruturaInterna } from "@/aplicacao/EstruturaInterna";
 import { Botao } from "@/compartilhado/interface/Botao";
 import { sair, useSessao, type Conta } from "./sessao";
@@ -29,7 +29,12 @@ export function Area({ perfil }: { perfil: Conta["perfil"] }) {
           ? conta.prefeitura.municipio + ", " + conta.prefeitura.uf
           : conta.nome
       }
-      destinos={[{ nome: "Início", icone: Home, caminho: caminhos[perfil] }]}
+      destinos={[
+        { nome: "Início", icone: Home, caminho: caminhos[perfil] },
+        ...(perfil === "cidadao"
+          ? [{ nome: "Perfil", icone: User, caminho: "/cidadao/perfil" }]
+          : []),
+      ]}
       acoes={
         <Botao secundario onClick={sair}>
           Sair

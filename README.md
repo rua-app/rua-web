@@ -84,3 +84,7 @@ A página /cidadao utiliza o resumo paginado do servidor. As consultas são sepa
 ## Google opcional
 
 Cadastre a origem da SPA no cliente Web do Google e configure o mesmo ID público em VITE_GOOGLE_CLIENT_ID e na lista GOOGLE_CLIENT_IDS do Django. Reinicie o Vite. Sem ID, o SDK não é carregado. O [botão do Google Identity Services](https://developers.google.com/identity/gsi/web/guides/display-button) retorna a credencial em memória. O backend valida a identidade e pode solicitar prefeitura_id antes de emitir a sessão do cidadão.
+
+## Perfil
+
+Em /cidadao/perfil, a API permite atualizar nome e prefeitura_id. A resposta confirmada substitui a conta em memória. A troca de prefeitura limpa o cache de consultas e retorna à lista municipal.

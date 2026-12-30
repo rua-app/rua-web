@@ -63,3 +63,9 @@ api:verificar, check e test:coverage aprovados com 25 testes e 80,25% das linhas
 Em revisão. Dependências integradas na main (FRONT-06 e FRONT-07). Botão oficial opcional, envio do token de identidade, escolha de residência inicial e abertura da sessão RUA.
 
 api:verificar e check aprovados. Cobertura aprovada na repetição após bloqueio temporário de arquivo EBUSY, 30 testes e 80,52% das linhas. Retorno válido, repetido, expirado, recusado e cancelamento simulados. Edge sem configuração não carregou o SDK e Django recusou token inválido com 401. Backend 8012e8a usa POST com token_identidade, sem redirecionamento. Falta cliente Google configurado para homologar uma identidade real. Não há credencial em URL ou logs da aplicação.
+
+## FRONT-10 — Perfil e mudança de residência
+
+Em revisão. Dependências integradas na main (FRONT-06, FRONT-07 e FRONT-08). Perfil do cidadão com nome e residência editáveis, e-mail somente leitura e limpeza de consultas após confirmação da troca.
+
+api:verificar, check e test:coverage passaram com 31 testes e 73,90% das linhas. MSW verificou recusa e limpeza após sucesso. Edge com Django 8012e8a confirmou a nova lista após Voltar e 404 ao consultar o antigo chamado privado da própria autora. Residência de teste restaurada. Acesso direto testado na API. Telas de detalhe e mapa ainda dependem de FRONT-12 e FRONT-16.

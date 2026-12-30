@@ -11,7 +11,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Abra o endereço exibido pelo Vite. Verifique `/` e `/rota/inexistente`. Na segunda tela, use Tab e Enter para voltar ao início. A página inicial é temporária e funciona sem servidor Django ou arquivo de ambiente. O exemplo de `VITE_API_URL` reserva o caminho relativo da API na mesma origem. Nenhuma requisição de API é feita nesta etapa. Variáveis VITE são públicas.
+Abra o endereço exibido pelo Vite. O login em `/` requer o Django para autenticar. Confira o retorno por teclado em `/rota/inexistente`. Variáveis VITE são públicas.
 
 ## Validação
 
@@ -66,3 +66,9 @@ Em src/compartilhado/interface, Campo associa o rótulo e o erro ao input. Botao
 ## Navegação
 
 EstruturaAcesso recebe as páginas públicas. EstruturaInterna organiza o cabeçalho, a área rolável e os destinos de Cidadão ou Gestão. A navegação inferior passa à lateral em 64rem. Cada destino recebe caminho, nome e ícone. Use carregamento sob demanda para as páginas e mantenha a autorização no backend.
+
+## Sessão
+
+O login em / consulta o perfil antes de abrir /cidadao, /secretaria, /prefeitura ou /administracao. O par JWT fica em sessionStorage para sobreviver à recarga da aba. Scripts da mesma origem têm acesso ao armazenamento. Se o navegador o bloquear, a sessão fica em memória.
+
+Use clientePrivado() para dados da conta. O cliente aplica Bearer e repete a operação uma vez após 401 e renovação bem-sucedida. Sair interrompe requisições, remove tokens e cache e solicita revogação da renovação no servidor. A saída local não invalida antecipadamente o token de acesso no Django.

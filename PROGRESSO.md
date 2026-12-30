@@ -39,3 +39,9 @@ api:verificar, check e test:coverage aprovados com 12 testes e 90,32% das linhas
 Em revisão. Dependências integradas na main (FRONT-04). Estrutura de acesso e estrutura interna para Cidadão e Gestão, navegação adaptável com NavLink, link de salto e rotas sob demanda.
 
 api:verificar, check e test:coverage aprovados com 14 testes e 91,04% das linhas. Teclado, retorno pelo histórico e área útil verificados em cenários de teste. Edge em 360, 768 e 1440 px com zoom CSS de 100% e 200%. Os destinos das capturas são cenários de teste. A FRONT-06 vincula a navegação à sessão. Nenhuma permissão inferida dos protótipos.
+
+## FRONT-06 — Login, sessão e saída
+
+Em revisão. Dependências integradas na main (FRONT-02 e FRONT-05). Login por credenciais, restauração por aba, área conforme perfil, rotação serializada do par JWT e descarte de consultas e requisições privadas.
+
+api:verificar, check e test:coverage passaram com 18 testes e 82,08% das linhas. MSW cobriu credenciais inválidas, renovação concorrente, revogação, expiração e troca de conta. Edge com respostas simuladas confirmou acesso direto restrito, retorno ao login, recarga e os quatro perfis. Backend 8012e8a. Autenticação Bearer sem cookie de sessão ou desafio CSRF nessas operações. A imagem de acesso foi extraída do protótipo D2. Sem validação de credenciais contra servidor real nesta etapa.

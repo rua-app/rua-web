@@ -1,15 +1,14 @@
 import { StrictMode } from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { consultas, restaurar } from "@/modulos/sessao/sessao";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter } from "react-router";
 import { Aplicacao, rotas } from "@/aplicacao/Aplicacao";
 import "@fontsource-variable/inter";
 import "./estilos.css";
 
+void restaurar();
 const roteador = createBrowserRouter(rotas);
-const consultas = new QueryClient({
-  defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
-});
 createRoot(document.getElementById("raiz")!).render(
   <StrictMode>
     <QueryClientProvider client={consultas}>

@@ -15,6 +15,8 @@ export class ErroApi extends Error {
 export function criarClienteApi(
   endereco: string = import.meta.env.VITE_API_URL || "/api/v1/",
   origem = window.location.origin,
+  enviar: (requisicao: Request) => Promise<Response> = (requisicao) =>
+    fetch(requisicao),
 ) {
   const base = new URL(endereco, origem);
   if (
@@ -30,6 +32,7 @@ export function criarClienteApi(
     );
   }
   const cliente = criarCliente<paths>({
+    fetch: enviar,
     baseUrl: base.href.replace(/\/api\/v1\/?$/, ""),
   });
   cliente.use({

@@ -1,14 +1,71 @@
+import { useState, type FormEvent } from "react";
+import { Navigate } from "react-router";
+import { ArrowRight } from "lucide-react";
+import { Botao } from "@/compartilhado/interface/Botao";
+import { Campo } from "@/compartilhado/interface/Campo";
+import { ErroApi } from "@/compartilhado/api/cliente";
+import { entrar, useSessao } from "@/modulos/sessao/sessao";
+import { caminhos } from "@/modulos/sessao/Area";
+
 export function Inicio() {
+  const { conta, aviso } = useSessao();
+  const [erro, falhar] = useState("");
+  const [pendente, aguardar] = useState(false);
+  if (conta) return <Navigate replace to={caminhos[conta.perfil]} />;
+  async function enviar(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    if (pendente) return;
+    const dados = new FormData(evento.currentTarget);
+    aguardar(true);
+    falhar("");
+    try {
+      await entrar(
+        String(dados.get("email")).trim(),
+        String(dados.get("senha")),
+      );
+    } catch (e) {
+      falhar(
+        e instanceof ErroApi
+          ? e.status === 401
+            ? "E-mail ou senha inválidos."
+            : e.message
+          : "Não foi possível conectar. Verifique sua conexão.",
+      );
+    } finally {
+      aguardar(false);
+    }
+  }
   return (
-    <>
-      <h1 className="text-4xl font-bold tracking-tight">RUA</h1>
-      <p className="mt-1 text-lg font-semibold text-acao">
-        Registro Urbano Aberto
-      </p>
-      <p className="mt-5 leading-7">
-        Estamos preparando a plataforma para você registrar e acompanhar
-        chamados da sua cidade.
-      </p>
-    </>
+    <form onSubmit={enviar} className="grid gap-5 text-left">
+      <div>
+        <h2 className="text-2xl font-bold">Que bom ter você aqui.</h2>
+        <p className="mt-1 text-sm">
+          Entre para acompanhar os chamados da sua cidade.
+        </p>
+      </div>
+      <Campo
+        rotulo="E-mail"
+        name="email"
+        type="email"
+        autoComplete="username"
+        required
+      />
+      <Campo
+        rotulo="Senha"
+        name="senha"
+        type="password"
+        autoComplete="current-password"
+        required
+      />
+      {(erro || aviso) && (
+        <p role="alert" className="text-erro">
+          {erro || aviso}
+        </p>
+      )}
+      <Botao type="submit" pendente={pendente}>
+        {!pendente && <ArrowRight aria-hidden size={18} />}
+        {pendente ? "Entrando…" : "Entrar"}
+      </Botao>
+    </form>
   );
 }

@@ -13,6 +13,7 @@ function abrir(caminho: string) {
 }
 it("apresenta o nome e a finalidade do RUA no início", async () => {
   abrir("/");
+  expect(await screen.findByRole("button", { name: "Entrar" })).toBeVisible();
   expect(await screen.findByRole("heading", { name: "RUA" })).toBeVisible();
   expect(screen.getByText("Registro Urbano Aberto")).toBeVisible();
 });
@@ -26,6 +27,7 @@ it("permite voltar ao início pelo teclado após acessar uma rota desconhecida",
   await usuario.tab();
   expect(screen.getByRole("link", { name: "Voltar ao início" })).toHaveFocus();
   await usuario.keyboard("{Enter}");
+  expect(await screen.findByRole("button", { name: "Entrar" })).toBeVisible();
   expect(await screen.findByRole("heading", { name: "RUA" })).toBeVisible();
   expect(roteador.state.location.pathname).toBe("/");
 });

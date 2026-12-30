@@ -57,3 +57,9 @@ api:verificar, check e test:coverage aprovados com 22 testes e 81,69% das linhas
 Em revisão. Dependências integradas na main (FRONT-06). Lista paginada em /cidadao com município, cartões e estados de carregamento, erro recuperável e vazio. M1 prioriza a lista no celular, D1 orienta a saudação no desktop.
 
 api:verificar, check e test:coverage aprovados com 25 testes e 80,25% das linhas. Cartões com e sem imagem, nova tentativa e mudança de residência em testes. Edge com Django confirmou cidades vazias e depois isolou três chamados em duas cidades com três contas, incluindo um privado visível apenas à autora. O Resumo de 8012e8a não expõe imagem, endereço ou contagem de comentários. Fotos foram verificadas no componente isolado. Ação de registro aguarda FRONT-15.
+
+## FRONT-09 — Acesso com Google
+
+Em revisão. Dependências integradas na main (FRONT-06 e FRONT-07). Botão oficial opcional, envio do token de identidade, escolha de residência inicial e abertura da sessão RUA.
+
+api:verificar e check aprovados. Cobertura aprovada na repetição após bloqueio temporário de arquivo EBUSY, 30 testes e 80,52% das linhas. Retorno válido, repetido, expirado, recusado e cancelamento simulados. Edge sem configuração não carregou o SDK e Django recusou token inválido com 401. Backend 8012e8a usa POST com token_identidade, sem redirecionamento. Falta cliente Google configurado para homologar uma identidade real. Não há credencial em URL ou logs da aplicação.

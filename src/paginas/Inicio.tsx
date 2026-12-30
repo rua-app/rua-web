@@ -5,6 +5,7 @@ import { Botao } from "@/compartilhado/interface/Botao";
 import { Campo } from "@/compartilhado/interface/Campo";
 import { ErroApi } from "@/compartilhado/api/cliente";
 import { entrar, useSessao } from "@/modulos/sessao/sessao";
+import { AcessoGoogle } from "@/modulos/sessao/AcessoGoogle";
 import { caminhos } from "@/modulos/sessao/Area";
 
 export function Inicio() {
@@ -37,45 +38,48 @@ export function Inicio() {
     }
   }
   return (
-    <form onSubmit={enviar} className="grid gap-5 text-left">
-      <div>
-        <h2 className="text-2xl font-bold">Que bom ter você aqui.</h2>
-        <p className="mt-1 text-sm">
-          Entre para acompanhar os chamados da sua cidade.
-        </p>
-      </div>
-      {local.state?.cadastro && (
-        <p role="status">Conta criada. Entre com seu e-mail e senha.</p>
-      )}
-      <Campo
-        rotulo="E-mail"
-        name="email"
-        type="email"
-        autoComplete="username"
-        required
-      />
-      <Campo
-        rotulo="Senha"
-        name="senha"
-        type="password"
-        autoComplete="current-password"
-        required
-      />
-      {(erro || aviso) && (
-        <p role="alert" className="text-erro">
-          {erro || aviso}
-        </p>
-      )}
-      <Botao type="submit" pendente={pendente}>
-        {!pendente && <ArrowRight aria-hidden size={18} />}
-        {pendente ? "Entrando…" : "Entrar"}
-      </Botao>
-      <Link
-        to="/cadastro"
-        className="text-center font-semibold text-acao hover:underline"
-      >
-        Primeiro acesso? Crie sua conta
-      </Link>
-    </form>
+    <>
+      <AcessoGoogle />
+      <form onSubmit={enviar} className="grid gap-5 text-left">
+        <div>
+          <h2 className="text-2xl font-bold">Que bom ter você aqui.</h2>
+          <p className="mt-1 text-sm">
+            Entre para acompanhar os chamados da sua cidade.
+          </p>
+        </div>
+        {local.state?.cadastro && (
+          <p role="status">Conta criada. Entre com seu e-mail e senha.</p>
+        )}
+        <Campo
+          rotulo="E-mail"
+          name="email"
+          type="email"
+          autoComplete="username"
+          required
+        />
+        <Campo
+          rotulo="Senha"
+          name="senha"
+          type="password"
+          autoComplete="current-password"
+          required
+        />
+        {(erro || aviso) && (
+          <p role="alert" className="text-erro">
+            {erro || aviso}
+          </p>
+        )}
+        <Botao type="submit" pendente={pendente}>
+          {!pendente && <ArrowRight aria-hidden size={18} />}
+          {pendente ? "Entrando…" : "Entrar"}
+        </Botao>
+        <Link
+          to="/cadastro"
+          className="text-center font-semibold text-acao hover:underline"
+        >
+          Primeiro acesso? Crie sua conta
+        </Link>
+      </form>
+    </>
   );
 }

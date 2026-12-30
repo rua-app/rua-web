@@ -80,3 +80,7 @@ A rota /cadastro usa a pesquisa paginada de municípios ativos. Mudar a busca li
 ## Chamados do cidadão
 
 A página /cidadao utiliza o resumo paginado do servidor. As consultas são separadas por conta, município e página. Os cartões mostram categoria, protocolo, visibilidade, situação e data de criação. A API decide quais chamados estão visíveis.
+
+## Google opcional
+
+Cadastre a origem da SPA no cliente Web do Google e configure o mesmo ID público em VITE_GOOGLE_CLIENT_ID e na lista GOOGLE_CLIENT_IDS do Django. Reinicie o Vite. Sem ID, o SDK não é carregado. O [botão do Google Identity Services](https://developers.google.com/identity/gsi/web/guides/display-button) retorna a credencial em memória. O backend valida a identidade e pode solicitar prefeitura_id antes de emitir a sessão do cidadão.

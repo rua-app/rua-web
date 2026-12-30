@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, Navigate, useNavigate } from "react-router";
 import { api, ErroApi } from "@/compartilhado/api/cliente";
 import { useSessao } from "@/modulos/sessao/sessao";
+import { AcessoGoogle } from "@/modulos/sessao/AcessoGoogle";
 import { Municipio } from "@/modulos/municipios/Municipio";
 import { Campo } from "@/compartilhado/interface/Campo";
 import { Botao } from "@/compartilhado/interface/Botao";
@@ -73,56 +74,59 @@ export function Cadastro() {
     }
   }
   return (
-    <form className="grid gap-4" noValidate onSubmit={handleSubmit(enviar)}>
-      <h2 className="text-2xl font-bold">Crie sua conta</h2>
-      <Campo
-        rotulo="Nome completo"
-        autoComplete="name"
-        required
-        {...register("nome")}
-        erro={errors.nome?.message}
-      />
-      <Campo
-        rotulo="E-mail"
-        type="email"
-        autoComplete="email"
-        required
-        {...register("email")}
-        erro={errors.email?.message}
-      />
-      <Campo
-        rotulo="Senha"
-        type="password"
-        autoComplete="new-password"
-        required
-        {...register("senha")}
-        erro={errors.senha?.message}
-      />
-      <Controller
-        control={control}
-        name="prefeitura_id"
-        render={({ field, fieldState }) => (
-          <Municipio
-            valor={field.value}
-            selecionar={field.onChange}
-            erro={fieldState.error?.message}
-          />
+    <>
+      <AcessoGoogle />
+      <form className="grid gap-4" noValidate onSubmit={handleSubmit(enviar)}>
+        <h2 className="text-2xl font-bold">Crie sua conta</h2>
+        <Campo
+          rotulo="Nome completo"
+          autoComplete="name"
+          required
+          {...register("nome")}
+          erro={errors.nome?.message}
+        />
+        <Campo
+          rotulo="E-mail"
+          type="email"
+          autoComplete="email"
+          required
+          {...register("email")}
+          erro={errors.email?.message}
+        />
+        <Campo
+          rotulo="Senha"
+          type="password"
+          autoComplete="new-password"
+          required
+          {...register("senha")}
+          erro={errors.senha?.message}
+        />
+        <Controller
+          control={control}
+          name="prefeitura_id"
+          render={({ field, fieldState }) => (
+            <Municipio
+              valor={field.value}
+              selecionar={field.onChange}
+              erro={fieldState.error?.message}
+            />
+          )}
+        />
+        {errors.root && (
+          <p role="alert" className="text-erro">
+            {errors.root.message}
+          </p>
         )}
-      />
-      {errors.root && (
-        <p role="alert" className="text-erro">
-          {errors.root.message}
-        </p>
-      )}
-      <Botao type="submit" pendente={isSubmitting}>
-        Criar conta
-      </Botao>
-      <Link
-        to="/"
-        className="text-center font-semibold text-acao hover:underline"
-      >
-        Já tenho conta. Entrar
-      </Link>
-    </form>
+        <Botao type="submit" pendente={isSubmitting}>
+          Criar conta
+        </Botao>
+        <Link
+          to="/"
+          className="text-center font-semibold text-acao hover:underline"
+        >
+          Já tenho conta. Entrar
+        </Link>
+      </form>
+    </>
   );
 }

@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import type { Filtros } from "./filtros";
+import { ErroApi } from "@/compartilhado/api/cliente";
 import { clientePrivado } from "@/modulos/sessao/sessao";
 import { Estado } from "@/compartilhado/interface/Estado";
 import { Botao } from "@/compartilhado/interface/Botao";
@@ -8,20 +9,40 @@ import { CartaoChamado } from "./CartaoChamado";
 export function ListaChamados({
   contaId,
   municipioId,
+  filtros = {},
+  protocolo,
+  paginar,
 }: {
   contaId: number;
   municipioId: number;
+  filtros?: Filtros;
+  protocolo?: number;
+  paginar?: (pagina: number) => void;
 }) {
-  const [page, paginar] = useState(1);
+  const page = filtros.page ?? 1;
   const { data, isPending, isError, refetch } = useQuery({
-    queryKey: ["chamados", contaId, municipioId, page],
-    queryFn: async ({ signal }) =>
-      (
+    queryKey: ["chamados", contaId, municipioId, filtros, protocolo],
+    queryFn: async ({ signal }) => {
+      if (protocolo) {
+        try {
+          const { data } = await clientePrivado().GET(
+            "/api/v1/chamados/{pk}/",
+            { params: { path: { pk: protocolo } }, signal },
+          );
+          return { results: data ? [data] : [], next: null, previous: null };
+        } catch (e) {
+          if (e instanceof ErroApi && e.status === 404)
+            return { results: [], next: null, previous: null };
+          throw e;
+        }
+      }
+      return (
         await clientePrivado().GET("/api/v1/chamados/", {
-          params: { query: { page } },
+          params: { query: { ...filtros, page } },
           signal,
         })
-      ).data!,
+      ).data!;
+    },
   });
   if (isPending)
     return <Estado tipo="carregando" mensagem="Buscando chamados…" />;
@@ -35,7 +56,14 @@ export function ListaChamados({
     );
   if (!data.results.length)
     return (
-      <Estado tipo="vazio" mensagem="Nenhum chamado disponível nesta cidade." />
+      <Estado
+        tipo="vazio"
+        mensagem={
+          protocolo || Object.keys(filtros).length
+            ? "Nenhum chamado encontrado."
+            : "Nenhum chamado disponível nesta cidade."
+        }
+      />
     );
   return (
     <>
@@ -46,7 +74,7 @@ export function ListaChamados({
           </li>
         ))}
       </ul>
-      {(data.previous || data.next) && (
+      {paginar && (data.previous || data.next) && (
         <nav
           aria-label="Páginas de chamados"
           className="mt-5 flex flex-wrap items-center justify-center gap-3"

@@ -69,3 +69,9 @@ api:verificar e check aprovados. Cobertura aprovada na repetição após bloquei
 Em revisão. Dependências integradas na main (FRONT-06, FRONT-07 e FRONT-08). Perfil do cidadão com nome e residência editáveis, e-mail somente leitura e limpeza de consultas após confirmação da troca.
 
 api:verificar, check e test:coverage passaram com 31 testes e 73,90% das linhas. MSW verificou recusa e limpeza após sucesso. Edge com Django 8012e8a confirmou a nova lista após Voltar e 404 ao consultar o antigo chamado privado da própria autora. Residência de teste restaurada. Acesso direto testado na API. Telas de detalhe e mapa ainda dependem de FRONT-12 e FRONT-16.
+
+## FRONT-11 — Busca por protocolo e filtros municipais
+
+Em revisão. Dependências integradas na main (FRONT-08). Busca direta por protocolo, filtros de período, situação e categoria, paginação e retorno pelo histórico.
+
+api:verificar, check e test:coverage aprovados com 38 testes e 66,58% das linhas. Parâmetros inválidos e respostas fora de ordem cobertos. Edge e Django confirmaram busca vazia, limpeza, protocolo e Voltar mantendo o resultado. Divergência em 8012e8a. Não há pesquisa por rua ou bairro, múltiplos status nem ordenação configurável. A API ordena por criação e ID decrescentes. Pesquisa textual depende de suporte do backend.

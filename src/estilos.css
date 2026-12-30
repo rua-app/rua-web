@@ -1,0 +1,7 @@
+@import "tailwindcss" source("./");
+
+@theme {
+  --font-sans: "Inter Variable", sans-serif;
+  --color-grafite: #2b2f33;
+  --color-azul: #2563eb;
+}

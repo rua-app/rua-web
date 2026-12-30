@@ -93,3 +93,9 @@ api:verificar, check e test:coverage aprovados com 44 testes e 69,47% das linhas
 Em revisão. Dependências integradas na main (FRONT-04 e FRONT-06). Campos de endereço, bairro, CEP e referência. Solicitação opcional de GPS por ação explícita com cancelamento e remoção.
 
 api:verificar, check e test:coverage aprovados com 48 testes e 69,98% das linhas. Testes de permissão negada, dispositivo indisponível, correção do CEP, endereço sem GPS e alteração manual durante espera. Edge com posição simulada validou seleção e remoção em montagem temporária após nova tentativa por timeout. O serializer de 8012e8a exige oito dígitos no CEP preenchido e coordenadas em conjunto, com seis casas decimais. O esquema não descreve todas essas restrições. Integração ao formulário na FRONT-15.
+
+## FRONT-15 — Registro de chamado
+
+Em revisão. Dependências integradas na main (FRONT-08, FRONT-13 e FRONT-14). Abertura em duas etapas no celular e em formulário único no desktop, com visibilidade explícita, endereço, fotos e confirmação do protocolo.
+
+api:verificar, check e test:coverage aprovados com 51 testes e 71,82% das linhas. Falta de cobertura e interrupção simuladas. Edge com Django 8012e8a preservou os campos ao voltar e redimensionar. Duplo clique produziu uma criação sem GPS, protocolo 4, e foto visível no detalhe. A API não possui chave de idempotência. Se a criação ficar sem confirmação, o formulário bloqueia nova tentativa e orienta conferir a lista.

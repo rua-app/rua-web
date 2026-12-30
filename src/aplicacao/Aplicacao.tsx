@@ -88,6 +88,12 @@ export const rotas: RouteObject[] = [
               }),
             },
             {
+              path: "registrar",
+              lazy: async () => ({
+                Component: (await import("@/paginas/Registro")).Registro,
+              }),
+            },
+            {
               path: "chamados/:id",
               lazy: async () => ({
                 Component: (await import("@/paginas/DetalheChamado"))

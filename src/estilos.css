@@ -19,6 +19,7 @@
   --color-acao: var(--color-azul);
   --color-sobre-acao: var(--color-branco);
   --color-foco: var(--color-azul);
+  --color-erro: #b91c1c;
   --color-detalhe: var(--color-ciano);
 }
 
@@ -33,6 +34,7 @@
   --color-acao: #22c7ff;
   --color-sobre-acao: #090f19;
   --color-foco: #22c7ff;
+  --color-erro: #fca5a5;
 }
 
 @layer base {

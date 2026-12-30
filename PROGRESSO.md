@@ -27,3 +27,9 @@ pnpm check e pnpm test:coverage passaram com 7 testes e 79,31% das linhas. MSW v
 Em revisão. Dependências integradas na main (FRONT-01). Variáveis semânticas, escala de tipografia Inter, espaçamento, foco e seletor de tema persistente.
 
 pnpm api:verificar, check e test:coverage passaram com 8 testes e 88% das linhas. Edge em 360 e 1366 px confirmou seleção após recarga, preferência do sistema e redução de movimento. Contraste mínimo medido nos textos e foco da 404 de 5,16:1 no claro e 8,40:1 no escuro. Referências D34 e rua-ideia.png. Sem contrato de API. Se o armazenamento for bloqueado, a escolha vale na página atual.
+
+## FRONT-04 — Componentes acessíveis
+
+Em revisão. Dependências integradas na main (FRONT-03). Botao, Campo, Dialogo e Estado em React, com composição inspirada no shadcn/ui, diálogo Radix e ícones Lucide.
+
+api:verificar, check e test:coverage aprovados com 12 testes e 90,32% das linhas. Testing Library cobriu tabulação, descrição do erro, Escape, foco e clique duplo. O axe no Edge não apontou violações no diálogo de demonstração. Foco visível de 3 px e retorno ao acionador confirmados. O jsdom não implementa canvas para a análise de contraste do axe. O teste complementar no Edge usou uma montagem temporária sem rota de produção.

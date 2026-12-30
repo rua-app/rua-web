@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router";
 import type { Filtros } from "./filtros";
 import { ErroApi } from "@/compartilhado/api/cliente";
 import { clientePrivado } from "@/modulos/sessao/sessao";
@@ -70,7 +71,13 @@ export function ListaChamados({
       <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {data.results.map((chamado) => (
           <li key={chamado.id}>
-            <CartaoChamado chamado={chamado} />
+            <Link
+              className="block h-full rounded-2xl hover:shadow-md"
+              state={{ origem: "lista" }}
+              to={"/cidadao/chamados/" + chamado.id}
+            >
+              <CartaoChamado chamado={chamado} />
+            </Link>
           </li>
         ))}
       </ul>

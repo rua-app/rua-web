@@ -1,4 +1,5 @@
 import "@testing-library/jest-dom/vitest";
+import { MemoryRouter } from "react-router";
 import { afterEach, it, expect, vi } from "vitest";
 import { render, screen, cleanup, act } from "@testing-library/react";
 import { lerFiltros } from "./filtros";
@@ -26,7 +27,9 @@ function abrir() {
   });
   const lista = (municipioId: number) => (
     <QueryClientProvider client={cliente}>
-      <ListaChamados contaId={1} municipioId={municipioId} />
+      <MemoryRouter>
+        <ListaChamados contaId={1} municipioId={municipioId} />
+      </MemoryRouter>
     </QueryClientProvider>
   );
   const { rerender } = render(lista(2));
@@ -57,7 +60,9 @@ it("ignora a resposta atrasada da primeira consulta", async () => {
   const cliente = new QueryClient();
   const lista = (page: number) => (
     <QueryClientProvider client={cliente}>
-      <ListaChamados filtros={{ page }} contaId={1} municipioId={1} />
+      <MemoryRouter>
+        <ListaChamados filtros={{ page }} contaId={1} municipioId={1} />
+      </MemoryRouter>
     </QueryClientProvider>
   );
   const { rerender } = render(lista(1));

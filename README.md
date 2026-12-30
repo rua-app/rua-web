@@ -92,3 +92,7 @@ Em /cidadao/perfil, a API permite atualizar nome e prefeitura_id. A resposta con
 ## Busca municipal
 
 O protocolo utiliza o detalhe autorizado, sem enviar o número na URL de navegação da lista. O histórico mantém a seleção para a mesma conta e residência. Os filtros de categoria, situação e datas são enviados ao servidor e a paginação usa page. O backend não oferece pesquisa por rua ou bairro.
+
+## Detalhe
+
+O caminho /cidadao/chamados/:id carrega o chamado e a página de etapas visível para a sessão. A tela oculta os dados durante a revalidação e em caso de erro. A consulta de detalhe é descartada ao perder seu último observador.

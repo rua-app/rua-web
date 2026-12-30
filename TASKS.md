@@ -13,8 +13,8 @@ Os números de dependências referem-se a tarefas FRONT. Intervalos incluem os e
 | FRONT-05 | Layouts e navegação responsiva      | 7      | 04                    | Integrada  | [#5](https://github.com/rua-app/rua-web/pull/5) |
 | FRONT-06 | Login, sessão e saída               | 7      | 02, 05                | Integrada  | [#6](https://github.com/rua-app/rua-web/pull/6) |
 | FRONT-07 | Cadastro do cidadão                 | 8      | 06                    | Integrada  | [#7](https://github.com/rua-app/rua-web/pull/7) |
-| FRONT-08 | Início do cidadão                   | 8      | 06                    | Em revisão | —                                               |
-| FRONT-09 | Acesso com Google                   | 9      | 06, 07                | Planejada  | —                                               |
+| FRONT-08 | Início do cidadão                   | 8      | 06                    | Integrada  | [#8](https://github.com/rua-app/rua-web/pull/8) |
+| FRONT-09 | Acesso com Google                   | 9      | 06, 07                | Em revisão | —                                               |
 | FRONT-10 | Perfil e mudança de residência      | 9      | 06, 07, 08            | Planejada  | —                                               |
 | FRONT-11 | Busca e filtros da cidade           | 10     | 08                    | Planejada  | —                                               |
 | FRONT-12 | Detalhe e andamento do chamado      | 10     | 08                    | Planejada  | —                                               |

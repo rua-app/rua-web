@@ -1,1 +1,3 @@
 pnpm-lock.yaml
+docs/openapi.json
+src/compartilhado/api/contrato.d.ts

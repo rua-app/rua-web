@@ -4,47 +4,45 @@
 
 Os números de dependências referem-se a tarefas FRONT. Intervalos incluem os extremos. Consulte a ficha na página indicada para as referências D e M. Estados possíveis são Planejada, Especificada, Em execução, Em revisão, Integrada e Bloqueada.
 
-| Tarefa   | Entrega                             | Página | Depende de            | Estado     | PR                |
-| -------- | ----------------------------------- | ------ | --------------------- | ---------- | ----------------- |
-| FRONT-01 | Base do projeto e fluxo SDD         | 5      | nenhuma tarefa        | Em revisão | [Consultar][base] |
-| FRONT-02 | Contrato OpenAPI e cliente HTTP     | 5      | 01                    | Planejada  | —                 |
-| FRONT-03 | Fundamentos visuais e temas         | 6      | 01                    | Planejada  | —                 |
-| FRONT-04 | Componentes acessíveis              | 6      | 03                    | Planejada  | —                 |
-| FRONT-05 | Layouts e navegação responsiva      | 7      | 04                    | Planejada  | —                 |
-| FRONT-06 | Login, sessão e saída               | 7      | 02, 05                | Planejada  | —                 |
-| FRONT-07 | Cadastro do cidadão                 | 8      | 06                    | Planejada  | —                 |
-| FRONT-08 | Início do cidadão                   | 8      | 06                    | Planejada  | —                 |
-| FRONT-09 | Acesso com Google                   | 9      | 06, 07                | Planejada  | —                 |
-| FRONT-10 | Perfil e mudança de residência      | 9      | 06, 07, 08            | Planejada  | —                 |
-| FRONT-11 | Busca e filtros da cidade           | 10     | 08                    | Planejada  | —                 |
-| FRONT-12 | Detalhe e andamento do chamado      | 10     | 08                    | Planejada  | —                 |
-| FRONT-13 | Anexos e visualização de imagens    | 11     | 02, 12                | Planejada  | —                 |
-| FRONT-14 | Endereço e localização opcional     | 11     | 04, 06                | Planejada  | —                 |
-| FRONT-15 | Registro de chamado                 | 12     | 08, 13, 14            | Planejada  | —                 |
-| FRONT-16 | Mapa dos chamados                   | 12     | 11, 12, 14            | Planejada  | —                 |
-| FRONT-17 | Meus chamados e acompanhamento      | 13     | 12, 15                | Planejada  | —                 |
-| FRONT-18 | Comentários                         | 13     | 12, 13                | Planejada  | —                 |
-| FRONT-19 | Central de notificações             | 14     | 12, 17                | Planejada  | —                 |
-| FRONT-20 | Integração da jornada do cidadão    | 14     | 09, 10, 11, 15–19     | Planejada  | —                 |
-| FRONT-21 | Fila da secretaria                  | 15     | 06, 11                | Planejada  | —                 |
-| FRONT-22 | Detalhe do atendimento              | 15     | 12, 21                | Planejada  | —                 |
-| FRONT-23 | Atualização e publicação de etapa   | 16     | 13, 22                | Planejada  | —                 |
-| FRONT-24 | Quadro de atendimentos selecionados | 16     | 21, 22                | Planejada  | —                 |
-| FRONT-25 | Fila municipal e pendências antigas | 17     | 11, 21                | Planejada  | —                 |
-| FRONT-26 | Indicadores municipais              | 17     | 06, 25                | Planejada  | —                 |
-| FRONT-27 | Gestão de secretarias               | 18     | 06, 25                | Planejada  | —                 |
-| FRONT-28 | Categorias e cobertura municipal    | 18     | 15, 27                | Planejada  | —                 |
-| FRONT-29 | Visão geral da plataforma           | 19     | 06, 26                | Planejada  | —                 |
-| FRONT-30 | Gestão de prefeituras               | 19     | 06, 29                | Planejada  | —                 |
-| FRONT-31 | Catálogo geral de categorias        | 20     | 28, 30                | Planejada  | —                 |
-| FRONT-32 | Usuários e acessos institucionais   | 20     | 06, 27, 30            | Planejada  | —                 |
-| FRONT-33 | Consulta de auditoria               | 21     | 06, 29                | Planejada  | —                 |
-| FRONT-34 | PWA e indisponibilidade de rede     | 21     | 05, 06, 20            | Planejada  | —                 |
-| FRONT-35 | Revisão de acessibilidade e temas   | 22     | 20, 23–33             | Planejada  | —                 |
-| FRONT-36 | Privacidade e isolamento municipal  | 22     | 20, 23, 25–34         | Planejada  | —                 |
-| FRONT-37 | Desempenho em campo                 | 23     | 16, 20, 24–26, 29, 34 | Planejada  | —                 |
-| FRONT-38 | Regressão integrada por perfil      | 23     | 35–37                 | Planejada  | —                 |
-| FRONT-39 | Ambiente local e entrega da SPA     | 24     | 34, 38                | Planejada  | —                 |
-| FRONT-40 | Homologação e primeira versão       | 24     | 39                    | Planejada  | —                 |
-
-[base]: https://github.com/rua-app/rua-web/pulls?q=is%3Apr+head%3Afront-01-base-projeto
+| Tarefa   | Entrega                             | Página | Depende de            | Estado     | PR                                              |
+| -------- | ----------------------------------- | ------ | --------------------- | ---------- | ----------------------------------------------- |
+| FRONT-01 | Base do projeto e fluxo SDD         | 5      | nenhuma tarefa        | Integrada  | [#1](https://github.com/rua-app/rua-web/pull/1) |
+| FRONT-02 | Contrato OpenAPI e cliente HTTP     | 5      | 01                    | Em revisão | —                                               |
+| FRONT-03 | Fundamentos visuais e temas         | 6      | 01                    | Planejada  | —                                               |
+| FRONT-04 | Componentes acessíveis              | 6      | 03                    | Planejada  | —                                               |
+| FRONT-05 | Layouts e navegação responsiva      | 7      | 04                    | Planejada  | —                                               |
+| FRONT-06 | Login, sessão e saída               | 7      | 02, 05                | Planejada  | —                                               |
+| FRONT-07 | Cadastro do cidadão                 | 8      | 06                    | Planejada  | —                                               |
+| FRONT-08 | Início do cidadão                   | 8      | 06                    | Planejada  | —                                               |
+| FRONT-09 | Acesso com Google                   | 9      | 06, 07                | Planejada  | —                                               |
+| FRONT-10 | Perfil e mudança de residência      | 9      | 06, 07, 08            | Planejada  | —                                               |
+| FRONT-11 | Busca e filtros da cidade           | 10     | 08                    | Planejada  | —                                               |
+| FRONT-12 | Detalhe e andamento do chamado      | 10     | 08                    | Planejada  | —                                               |
+| FRONT-13 | Anexos e visualização de imagens    | 11     | 02, 12                | Planejada  | —                                               |
+| FRONT-14 | Endereço e localização opcional     | 11     | 04, 06                | Planejada  | —                                               |
+| FRONT-15 | Registro de chamado                 | 12     | 08, 13, 14            | Planejada  | —                                               |
+| FRONT-16 | Mapa dos chamados                   | 12     | 11, 12, 14            | Planejada  | —                                               |
+| FRONT-17 | Meus chamados e acompanhamento      | 13     | 12, 15                | Planejada  | —                                               |
+| FRONT-18 | Comentários                         | 13     | 12, 13                | Planejada  | —                                               |
+| FRONT-19 | Central de notificações             | 14     | 12, 17                | Planejada  | —                                               |
+| FRONT-20 | Integração da jornada do cidadão    | 14     | 09, 10, 11, 15–19     | Planejada  | —                                               |
+| FRONT-21 | Fila da secretaria                  | 15     | 06, 11                | Planejada  | —                                               |
+| FRONT-22 | Detalhe do atendimento              | 15     | 12, 21                | Planejada  | —                                               |
+| FRONT-23 | Atualização e publicação de etapa   | 16     | 13, 22                | Planejada  | —                                               |
+| FRONT-24 | Quadro de atendimentos selecionados | 16     | 21, 22                | Planejada  | —                                               |
+| FRONT-25 | Fila municipal e pendências antigas | 17     | 11, 21                | Planejada  | —                                               |
+| FRONT-26 | Indicadores municipais              | 17     | 06, 25                | Planejada  | —                                               |
+| FRONT-27 | Gestão de secretarias               | 18     | 06, 25                | Planejada  | —                                               |
+| FRONT-28 | Categorias e cobertura municipal    | 18     | 15, 27                | Planejada  | —                                               |
+| FRONT-29 | Visão geral da plataforma           | 19     | 06, 26                | Planejada  | —                                               |
+| FRONT-30 | Gestão de prefeituras               | 19     | 06, 29                | Planejada  | —                                               |
+| FRONT-31 | Catálogo geral de categorias        | 20     | 28, 30                | Planejada  | —                                               |
+| FRONT-32 | Usuários e acessos institucionais   | 20     | 06, 27, 30            | Planejada  | —                                               |
+| FRONT-33 | Consulta de auditoria               | 21     | 06, 29                | Planejada  | —                                               |
+| FRONT-34 | PWA e indisponibilidade de rede     | 21     | 05, 06, 20            | Planejada  | —                                               |
+| FRONT-35 | Revisão de acessibilidade e temas   | 22     | 20, 23–33             | Planejada  | —                                               |
+| FRONT-36 | Privacidade e isolamento municipal  | 22     | 20, 23, 25–34         | Planejada  | —                                               |
+| FRONT-37 | Desempenho em campo                 | 23     | 16, 20, 24–26, 29, 34 | Planejada  | —                                               |
+| FRONT-38 | Regressão integrada por perfil      | 23     | 35–37                 | Planejada  | —                                               |
+| FRONT-39 | Ambiente local e entrega da SPA     | 24     | 34, 38                | Planejada  | —                                               |
+| FRONT-40 | Homologação e primeira versão       | 24     | 39                    | Planejada  | —                                               |

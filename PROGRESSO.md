@@ -15,3 +15,9 @@ Entregues SPA com React, TypeScript estrito, Vite, React Router em Data Mode, Ta
 - `pnpm test:coverage` passou com 7 de 10 linhas e 4 de 4 funções cobertas. A inicialização em principal.tsx foi verificada no navegador e ficou fora da cobertura unitária.
 - Edge com build local em 360 × 740 e 1366 × 768 confirmou [início](docs/evidencias/inicio.png), [404](docs/evidencias/404.png) e retorno com Tab e Enter, sem rolagem horizontal, erros de página ou chamadas fetch/XHR.
 - Pendente de revisão e merge pelo proprietário. Após confirmar a integração na main, reavaliar FRONT-02 e FRONT-03.
+
+## FRONT-02 — Contrato OpenAPI e cliente HTTP
+
+Em revisão. Dependências integradas na main (FRONT-01, PR #1). Cliente tipado com openapi-fetch, TanStack Query, proxy de desenvolvimento e verificação dos tipos na CI.
+
+pnpm check e pnpm test:coverage passaram com 7 testes e 79,31% das linhas. MSW validou paginação, saúde, erros de campo, HTML e cancelamento. A geração repetida manteve o hash e api:verificar rejeitou uma alteração controlada antes da regeneração. Contrato de rua-monolito 8012e8a. O esquema não contém gestão de usuários nem auditoria. A versão do TypeScript passou para 5.9.3 para atender ao requisito do openapi-typescript 7.13.0, mantendo strict.

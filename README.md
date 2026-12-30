@@ -43,3 +43,14 @@ Use português brasileiro, diretórios em minúsculas sem acentos, componentes e
 ## Desenvolvimento
 
 Consulte [as instruções](AGENTS.md), [o índice](TASKS.md), [o histórico](PROGRESSO.md) e [o plano oficial](docs/RUA_web_Plano_de_Tarefas.pdf). O índice indica a página de cada tarefa e suas dependências.
+
+## Contrato e cliente HTTP
+
+A cópia em docs/openapi.json corresponde ao [esquema do backend em 8012e8a](https://github.com/rua-app/rua-monolito/blob/8012e8af504ec77c8421f8004e66b8a8369a1c5d/docs/openapi.json). Ao atualizar, copie o arquivo da revisão conferida, registre a origem, rode `pnpm api:gerar` e revise o diff. A CI usa `pnpm api:verificar` para comparar os tipos com o esquema local sem rede.
+
+Use `api` de `@/compartilhado/api/cliente` com os caminhos completos do contrato e o signal da consulta. O proxy do Vite envia /api/v1/ e /saude/ para 127.0.0.1:8000. VITE_API_URL aceita /api/v1/ ou uma URL HTTP(S) terminada nesse caminho. Prefira a mesma origem porque o Django não habilita CORS.
+
+- Sessão usa Authorization Bearer com o token de acesso. Renovação e saída usam o token de renovação. O cliente base não gerencia sessão.
+- Listas usam page e tamanho (20 por padrão, máximo 100), com count, next, previous e results. ErroApi mantém status, mensagem e campos quando disponíveis. Cancelamentos e falhas de rede são propagados. Consultas e mutações não repetem falhas automaticamente.
+- Imagens exigem download autenticado. O detalhe do chamado não enumera os IDs das imagens. Notificações não têm stream nem push.
+- Administração dispõe de órgãos, categorias e indicadores. O esquema não expõe listagem de usuários ou consulta de auditoria.

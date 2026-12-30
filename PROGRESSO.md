@@ -75,3 +75,9 @@ api:verificar, check e test:coverage passaram com 31 testes e 73,90% das linhas.
 Em revisão. Dependências integradas na main (FRONT-08). Busca direta por protocolo, filtros de período, situação e categoria, paginação e retorno pelo histórico.
 
 api:verificar, check e test:coverage aprovados com 38 testes e 66,58% das linhas. Parâmetros inválidos e respostas fora de ordem cobertos. Edge e Django confirmaram busca vazia, limpeza, protocolo e Voltar mantendo o resultado. Divergência em 8012e8a. Não há pesquisa por rua ou bairro, múltiplos status nem ordenação configurável. A API ordena por criação e ID decrescentes. Pesquisa textual depende de suporte do backend.
+
+## FRONT-12 — Detalhe e andamento do chamado
+
+Em revisão. Dependências integradas na main (FRONT-08). Cartões navegáveis e detalhe por protocolo com localização autorizada, descrição, situação e etapas paginadas na ordem do Django.
+
+api:verificar, check e test:coverage aprovados com 40 testes e 67,74% das linhas. Testes de link direto, histórico vazio e múltiplo, perda de acesso e ocultação dos dados. Edge e Django confirmaram duas etapas, retorno à lista e acesso negado ao protocolo privado de outra conta. Backend 8012e8a ordena etapas por criação e ID crescentes. A tela não fabrica eventos nem presume IDs de imagens.

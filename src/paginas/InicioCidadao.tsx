@@ -2,6 +2,7 @@ import { useSessao } from "@/modulos/sessao/sessao";
 import { FiltrosCidade } from "@/modulos/chamados/FiltrosCidade";
 import { Estado } from "@/compartilhado/interface/Estado";
 import cidade from "@/cidade.jpeg";
+import { Link } from "react-router";
 
 export function InicioCidadao() {
   const { conta } = useSessao();
@@ -25,6 +26,12 @@ export function InicioCidadao() {
             Olá, {conta.nome.split(" ")[0]}!
           </p>
           <p className="mt-2">O que está acontecendo na sua rua?</p>
+          <Link
+            className="mt-4 inline-block rounded-xl bg-azul px-4 py-3 font-semibold text-white"
+            to="/cidadao/registrar"
+          >
+            Registrar problema
+          </Link>
         </div>
       </div>
       <h1 className="mb-5 text-2xl font-bold">Chamados da cidade</h1>

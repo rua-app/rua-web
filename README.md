@@ -104,3 +104,7 @@ O seletor aceita até cinco JPEG ou PNG por origem com limite padrão de 5 MiB p
 ## Localização
 
 O endereço ou trecho é obrigatório. Bairro, referência, CEP e posição são opcionais. O CEP aceita hífen na interface e segue sem pontuação para o Django. O dispositivo fornece a posição só quando solicitada. Não há geocodificação automática.
+
+## Registro
+
+Em /cidadao/registrar, informe a categoria, o título, a descrição e a visibilidade. A escolha entre público e privado é explícita. Preencha o endereço e envie. O servidor escolhe a secretaria. As fotos são anexadas somente depois da criação. O protocolo permanece na confirmação em caso de falha das fotos.

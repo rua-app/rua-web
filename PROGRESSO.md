@@ -51,3 +51,9 @@ api:verificar, check e test:coverage passaram com 18 testes e 82,08% das linhas.
 Em revisão. Dependências integradas na main (FRONT-06). Formulário com React Hook Form e Zod, pesquisa paginada de municípios e retorno ao login após criação.
 
 api:verificar, check e test:coverage aprovados com 22 testes e 81,69% das linhas. Simulações de e-mail recusado, município inválido, falha de rede e duplo envio. Edge com Django 8012e8a e PostgreSQL 18 isolados confirmou consulta municipal 200, cadastro 201, login 200, perfil 200 antes e após recarga e saída 204. Teste integrado em cópia temporária do backend, sem alteração no repositório ou no banco do proprietário. Confirma também o fluxo real da FRONT-06.
+
+## FRONT-08 — Início do cidadão
+
+Em revisão. Dependências integradas na main (FRONT-06). Lista paginada em /cidadao com município, cartões e estados de carregamento, erro recuperável e vazio. M1 prioriza a lista no celular, D1 orienta a saudação no desktop.
+
+api:verificar, check e test:coverage aprovados com 25 testes e 80,25% das linhas. Cartões com e sem imagem, nova tentativa e mudança de residência em testes. Edge com Django confirmou cidades vazias e depois isolou três chamados em duas cidades com três contas, incluindo um privado visível apenas à autora. O Resumo de 8012e8a não expõe imagem, endereço ou contagem de comentários. Fotos foram verificadas no componente isolado. Ação de registro aguarda FRONT-15.

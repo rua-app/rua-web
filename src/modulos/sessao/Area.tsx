@@ -24,7 +24,11 @@ export function Area({ perfil }: { perfil: Conta["perfil"] }) {
   return (
     <EstruturaInterna
       area={perfil === "cidadao" ? "Cidadão" : "Gestão"}
-      identificacao={conta.nome}
+      identificacao={
+        perfil === "cidadao" && conta.prefeitura
+          ? conta.prefeitura.municipio + ", " + conta.prefeitura.uf
+          : conta.nome
+      }
       destinos={[{ nome: "Início", icone: Home, caminho: caminhos[perfil] }]}
       acoes={
         <Botao secundario onClick={sair}>

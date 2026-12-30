@@ -76,3 +76,7 @@ Use clientePrivado() para dados da conta. O cliente aplica Bearer e repete a ope
 ## Cadastro
 
 A rota /cadastro usa a pesquisa paginada de municípios ativos. Mudar a busca limpa a seleção. O cadastro envia nome, email, senha e prefeitura_id e retorna ao login após 201. A API define a política de senha e a validade do vínculo municipal.
+
+## Chamados do cidadão
+
+A página /cidadao utiliza o resumo paginado do servidor. As consultas são separadas por conta, município e página. Os cartões mostram categoria, protocolo, visibilidade, situação e data de criação. A API decide quais chamados estão visíveis.

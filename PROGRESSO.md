@@ -81,3 +81,9 @@ api:verificar, check e test:coverage aprovados com 38 testes e 66,58% das linhas
 Em revisão. Dependências integradas na main (FRONT-08). Cartões navegáveis e detalhe por protocolo com localização autorizada, descrição, situação e etapas paginadas na ordem do Django.
 
 api:verificar, check e test:coverage aprovados com 40 testes e 67,74% das linhas. Testes de link direto, histórico vazio e múltiplo, perda de acesso e ocultação dos dados. Edge e Django confirmaram duas etapas, retorno à lista e acesso negado ao protocolo privado de outra conta. Backend 8012e8a ordena etapas por criação e ID crescentes. A tela não fabrica eventos nem presume IDs de imagens.
+
+## FRONT-13 — Anexos e visualização de imagens
+
+Em revisão. Dependências integradas na main (FRONT-02 e FRONT-12). Seleção, prévia e remoção de fotos, envio multipart por origem e galeria autenticada no detalhe. Tipos binários gerados como Blob.
+
+api:verificar, check e test:coverage aprovados com 44 testes e 69,47% das linhas. Tipo, tamanho, remoção, revogação da URL, falha parcial e negação de acesso testados. Montagem temporária no Edge com Django confirmou upload 201 e download 200 private, no-store após direcionar o proxy à instância isolada. O backend 8012e8a não lista imagens por origem. A galeria só dispõe dos IDs retornados no envio e ainda disponíveis no cache da sessão. A enumeração após recarga depende do backend. A tela de registro integrará o seletor na FRONT-15.

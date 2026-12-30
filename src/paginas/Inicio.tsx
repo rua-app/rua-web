@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Navigate } from "react-router";
+import { Navigate, Link, useLocation } from "react-router";
 import { ArrowRight } from "lucide-react";
 import { Botao } from "@/compartilhado/interface/Botao";
 import { Campo } from "@/compartilhado/interface/Campo";
@@ -8,6 +8,7 @@ import { entrar, useSessao } from "@/modulos/sessao/sessao";
 import { caminhos } from "@/modulos/sessao/Area";
 
 export function Inicio() {
+  const local = useLocation();
   const { conta, aviso } = useSessao();
   const [erro, falhar] = useState("");
   const [pendente, aguardar] = useState(false);
@@ -43,6 +44,9 @@ export function Inicio() {
           Entre para acompanhar os chamados da sua cidade.
         </p>
       </div>
+      {local.state?.cadastro && (
+        <p role="status">Conta criada. Entre com seu e-mail e senha.</p>
+      )}
       <Campo
         rotulo="E-mail"
         name="email"
@@ -66,6 +70,12 @@ export function Inicio() {
         {!pendente && <ArrowRight aria-hidden size={18} />}
         {pendente ? "Entrando…" : "Entrar"}
       </Botao>
+      <Link
+        to="/cadastro"
+        className="text-center font-semibold text-acao hover:underline"
+      >
+        Primeiro acesso? Crie sua conta
+      </Link>
     </form>
   );
 }

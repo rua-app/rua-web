@@ -72,3 +72,7 @@ EstruturaAcesso recebe as páginas públicas. EstruturaInterna organiza o cabeç
 O login em / consulta o perfil antes de abrir /cidadao, /secretaria, /prefeitura ou /administracao. O par JWT fica em sessionStorage para sobreviver à recarga da aba. Scripts da mesma origem têm acesso ao armazenamento. Se o navegador o bloquear, a sessão fica em memória.
 
 Use clientePrivado() para dados da conta. O cliente aplica Bearer e repete a operação uma vez após 401 e renovação bem-sucedida. Sair interrompe requisições, remove tokens e cache e solicita revogação da renovação no servidor. A saída local não invalida antecipadamente o token de acesso no Django.
+
+## Cadastro
+
+A rota /cadastro usa a pesquisa paginada de municípios ativos. Mudar a busca limpa a seleção. O cadastro envia nome, email, senha e prefeitura_id e retorna ao login após 201. A API define a política de senha e a validade do vínculo municipal.

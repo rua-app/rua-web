@@ -76,7 +76,19 @@ export const rotas: RouteObject[] = [
   ...(Object.keys(caminhos) as Conta["perfil"][]).map((perfil) => ({
     path: caminhos[perfil],
     element: <Area perfil={perfil} />,
-    children: [{ index: true as const, Component: Painel }],
+    hydrateFallbackElement: carregando,
+    children:
+      perfil === "cidadao"
+        ? [
+            {
+              index: true as const,
+              lazy: async () => ({
+                Component: (await import("@/paginas/InicioCidadao"))
+                  .InicioCidadao,
+              }),
+            },
+          ]
+        : [{ index: true as const, Component: Painel }],
   })),
 ];
 export function Aplicacao({

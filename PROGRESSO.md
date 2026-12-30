@@ -87,3 +87,9 @@ api:verificar, check e test:coverage aprovados com 40 testes e 67,74% das linhas
 Em revisão. Dependências integradas na main (FRONT-02 e FRONT-12). Seleção, prévia e remoção de fotos, envio multipart por origem e galeria autenticada no detalhe. Tipos binários gerados como Blob.
 
 api:verificar, check e test:coverage aprovados com 44 testes e 69,47% das linhas. Tipo, tamanho, remoção, revogação da URL, falha parcial e negação de acesso testados. Montagem temporária no Edge com Django confirmou upload 201 e download 200 private, no-store após direcionar o proxy à instância isolada. O backend 8012e8a não lista imagens por origem. A galeria só dispõe dos IDs retornados no envio e ainda disponíveis no cache da sessão. A enumeração após recarga depende do backend. A tela de registro integrará o seletor na FRONT-15.
+
+## FRONT-14 — Endereço e localização opcional
+
+Em revisão. Dependências integradas na main (FRONT-04 e FRONT-06). Campos de endereço, bairro, CEP e referência. Solicitação opcional de GPS por ação explícita com cancelamento e remoção.
+
+api:verificar, check e test:coverage aprovados com 48 testes e 69,98% das linhas. Testes de permissão negada, dispositivo indisponível, correção do CEP, endereço sem GPS e alteração manual durante espera. Edge com posição simulada validou seleção e remoção em montagem temporária após nova tentativa por timeout. O serializer de 8012e8a exige oito dígitos no CEP preenchido e coordenadas em conjunto, com seis casas decimais. O esquema não descreve todas essas restrições. Integração ao formulário na FRONT-15.

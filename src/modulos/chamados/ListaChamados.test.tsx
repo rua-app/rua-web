@@ -1,6 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 import { afterEach, it, expect, vi } from "vitest";
-import { render, screen, cleanup } from "@testing-library/react";
+import { render, screen, cleanup, act } from "@testing-library/react";
+import { lerFiltros } from "./filtros";
 import userEvent from "@testing-library/user-event";
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
 import { CartaoChamado, type Resumo } from "./CartaoChamado";
@@ -34,6 +35,36 @@ function abrir() {
 afterEach(() => {
   cleanup();
   obter.mockReset();
+});
+it.each([
+  "page=0",
+  "categoria=-2",
+  "status=TODOS",
+  "inicio=2026-08-20&fim=2026-08-10",
+  "fim=9999-12-31",
+  "page=2&page=3",
+])("rejeita %s", (busca) => {
+  expect(lerFiltros(new URLSearchParams(busca))).toBeNull();
+});
+it("ignora a resposta atrasada da primeira consulta", async () => {
+  let concluir!: (valor: unknown) => void;
+  const primeira = new Promise((resolve) => {
+    concluir = resolve;
+  });
+  obter
+    .mockReturnValueOnce(primeira)
+    .mockResolvedValueOnce({ data: { results: [] } });
+  const cliente = new QueryClient();
+  const lista = (page: number) => (
+    <QueryClientProvider client={cliente}>
+      <ListaChamados filtros={{ page }} contaId={1} municipioId={1} />
+    </QueryClientProvider>
+  );
+  const { rerender } = render(lista(1));
+  rerender(lista(2));
+  expect(await screen.findByText("Nenhum chamado encontrado.")).toBeVisible();
+  await act(async () => concluir({ data: { results: [chamado] } }));
+  expect(screen.queryByText(chamado.titulo)).toBeNull();
 });
 it("isola residências e não conserva cartões da cidade anterior", async () => {
   obter

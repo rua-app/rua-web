@@ -1,5 +1,5 @@
 import { useSessao } from "@/modulos/sessao/sessao";
-import { ListaChamados } from "@/modulos/chamados/ListaChamados";
+import { FiltrosCidade } from "@/modulos/chamados/FiltrosCidade";
 import { Estado } from "@/compartilhado/interface/Estado";
 import cidade from "@/cidade.jpeg";
 
@@ -28,7 +28,7 @@ export function InicioCidadao() {
         </div>
       </div>
       <h1 className="mb-5 text-2xl font-bold">Chamados da cidade</h1>
-      <ListaChamados
+      <FiltrosCidade
         key={conta.prefeitura.id}
         contaId={conta.id}
         municipioId={conta.prefeitura.id}

@@ -88,3 +88,7 @@ Cadastre a origem da SPA no cliente Web do Google e configure o mesmo ID públic
 ## Perfil
 
 Em /cidadao/perfil, a API permite atualizar nome e prefeitura_id. A resposta confirmada substitui a conta em memória. A troca de prefeitura limpa o cache de consultas e retorna à lista municipal.
+
+## Busca municipal
+
+O protocolo utiliza o detalhe autorizado, sem enviar o número na URL de navegação da lista. O histórico mantém a seleção para a mesma conta e residência. Os filtros de categoria, situação e datas são enviados ao servidor e a paginação usa page. O backend não oferece pesquisa por rua ou bairro.

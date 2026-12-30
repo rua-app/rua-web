@@ -1,4 +1,5 @@
-import { NavLink, Outlet } from "react-router";
+import { NavLink, Outlet, useLocation } from "react-router";
+import { useLayoutEffect, useRef } from "react";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { SeletorTema } from "@/compartilhado/tema/SeletorTema";
@@ -23,6 +24,17 @@ export function EstruturaInterna({
   identificacao,
   acoes,
 }: Propriedades) {
+  const { key } = useLocation();
+  const posicoes = useRef(new Map<string, number>());
+  const conteudo = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const elemento = conteudo.current;
+    if (!elemento) return;
+    elemento.scrollTop = posicoes.current.get(key) ?? 0;
+    return () => {
+      posicoes.current.set(key, elemento.scrollTop);
+    };
+  }, [key]);
   return (
     <div className="grid h-dvh grid-rows-[auto_minmax(0,1fr)_auto] lg:grid-cols-[12rem_minmax(0,1fr)] lg:grid-rows-[auto_minmax(0,1fr)]">
       <a
@@ -69,6 +81,7 @@ export function EstruturaInterna({
         ))}
       </nav>
       <main
+        ref={conteudo}
         id="conteudo"
         tabIndex={-1}
         className="col-start-1 row-start-2 min-w-0 overflow-auto px-4 py-6 lg:col-start-2 lg:px-8"

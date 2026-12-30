@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Galeria } from "@/modulos/anexos/Galeria";
 import { Link, useParams, useLocation, useNavigate } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, MapPin } from "lucide-react";
@@ -112,6 +113,7 @@ function Conteudo({ pk }: { pk: number }) {
           </p>
           {localizacao.referencia && <p>{localizacao.referencia}</p>}
           <p className="whitespace-pre-wrap">{chamado.descricao}</p>
+          <Galeria origem="chamados" id={chamado.id} />
           <div className="flex flex-wrap justify-between gap-2 border-t border-current/15 pt-3">
             <span>{chamado.categoria}</span>
             <DataHora valor={chamado.criado_em} />
@@ -131,6 +133,7 @@ function Conteudo({ pk }: { pk: number }) {
                   <strong>{etapa.orgao}</strong>
                   <DataHora valor={etapa.criado_em} />
                   <p className="whitespace-pre-wrap">{etapa.descricao}</p>
+                  <Galeria origem="etapas" id={etapa.id} />
                 </li>
               ))}
             </ol>

@@ -2,6 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { argv } from "node:process";
 import { URL } from "node:url";
 import openapiTS, { astToString } from "openapi-typescript";
+import ts from "typescript";
 
 const origem = new URL("../docs/openapi.json", import.meta.url);
 const destino = new URL(
@@ -10,7 +11,14 @@ const destino = new URL(
 );
 const tipos =
   "// Gerado por pnpm api:gerar. Não editar manualmente.\n" +
-  astToString(await openapiTS(origem));
+  astToString(
+    await openapiTS(origem, {
+      transform(esquema) {
+        if (esquema.format === "binary")
+          return ts.factory.createTypeReferenceNode("Blob");
+      },
+    }),
+  );
 if (argv.includes("--verificar")) {
   if ((await readFile(destino, "utf8")) !== tipos)
     throw new Error(

@@ -810,7 +810,7 @@ export interface components {
         };
         Upload: {
             /** Format: binary */
-            arquivo: string;
+            arquivo: Blob;
             legenda?: string;
         };
         Imagem: {
@@ -2066,7 +2066,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "image/jpeg": string;
+                    "image/jpeg": Blob;
                 };
             };
             401: components["responses"]["E401"];

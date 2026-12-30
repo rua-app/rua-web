@@ -58,3 +58,7 @@ Use `api` de `@/compartilhado/api/cliente` com os caminhos completos do contrato
 ## Identidade e temas
 
 Use as cores semânticas fundo, superficie, texto, acao e sobre-acao em classes Tailwind. A escala de espaçamento parte de 4 px e a tipografia Inter usa rem. O foco de teclado tem contorno de 3 px e afastamento de 4 px. O seletor adota o sistema por padrão, acompanha mudanças e guarda a preferência em rua.tema. O CSS respeita prefers-reduced-motion.
+
+## Componentes acessíveis
+
+Em src/compartilhado/interface, Campo associa o rótulo e o erro ao input. Botao usa type button por padrão e desabilita a ação quando pendente. Dialogo exige título e descrição e usa o gerenciamento de foco do Radix. Estado anuncia vazio e carregamento com status e falhas com alert. A ação de repetir é opcional.

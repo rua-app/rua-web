@@ -100,3 +100,7 @@ O caminho /cidadao/chamados/:id carrega o chamado e a página de etapas visível
 ## Anexos
 
 O seletor aceita até cinco JPEG ou PNG por origem com limite padrão de 5 MiB por arquivo. Django valida o conteúdo, animação e limite de 12 milhões de pixels. Envie após obter o ID do chamado ou etapa. Não repita envios com resultado incerto. A galeria baixa JPEG com autenticação e revoga URLs temporárias. Só identifica fotos cujos IDs foram recebidos e continuam em memória.
+
+## Localização
+
+O endereço ou trecho é obrigatório. Bairro, referência, CEP e posição são opcionais. O CEP aceita hífen na interface e segue sem pontuação para o Django. O dispositivo fornece a posição só quando solicitada. Não há geocodificação automática.

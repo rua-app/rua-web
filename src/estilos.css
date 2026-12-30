@@ -4,4 +4,55 @@
   --font-sans: "Inter Variable", sans-serif;
   --color-grafite: #2b2f33;
   --color-azul: #2563eb;
+  --color-ciano: #06b6d4;
+  --color-cinza-claro: #f3f4f6;
+  --color-branco: #ffffff;
+  --spacing: 0.25rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-2xl: 1.5rem;
+  --text-4xl: 2.25rem;
+  --color-fundo: var(--color-cinza-claro);
+  --color-superficie: var(--color-branco);
+  --color-texto: var(--color-grafite);
+  --color-acao: var(--color-azul);
+  --color-sobre-acao: var(--color-branco);
+  --color-foco: var(--color-azul);
+  --color-detalhe: var(--color-ciano);
+}
+
+:root {
+  color-scheme: light;
+}
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --color-fundo: #090f19;
+  --color-superficie: #151f30;
+  --color-texto: var(--color-branco);
+  --color-acao: #22c7ff;
+  --color-sobre-acao: #090f19;
+  --color-foco: #22c7ff;
+}
+
+@layer base {
+  body {
+    background: var(--color-fundo);
+    color: var(--color-texto);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

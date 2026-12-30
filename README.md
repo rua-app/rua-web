@@ -54,3 +54,7 @@ Use `api` de `@/compartilhado/api/cliente` com os caminhos completos do contrato
 - Listas usam page e tamanho (20 por padrão, máximo 100), com count, next, previous e results. ErroApi mantém status, mensagem e campos quando disponíveis. Cancelamentos e falhas de rede são propagados. Consultas e mutações não repetem falhas automaticamente.
 - Imagens exigem download autenticado. O detalhe do chamado não enumera os IDs das imagens. Notificações não têm stream nem push.
 - Administração dispõe de órgãos, categorias e indicadores. O esquema não expõe listagem de usuários ou consulta de auditoria.
+
+## Identidade e temas
+
+Use as cores semânticas fundo, superficie, texto, acao e sobre-acao em classes Tailwind. A escala de espaçamento parte de 4 px e a tipografia Inter usa rem. O foco de teclado tem contorno de 3 px e afastamento de 4 px. O seletor adota o sistema por padrão, acompanha mudanças e guarda a preferência em rua.tema. O CSS respeita prefers-reduced-motion.

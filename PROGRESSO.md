@@ -1,0 +1,17 @@
+# Histórico de entregas
+
+## FRONT-01 — Base do projeto e fluxo SDD
+
+Em revisão em 30/12/2026, branch `front-01-base-projeto` a partir de b263cc9. Sem dependências. O aceite exige instalação reproduzível, verificações automatizadas e navegação do início para uma URL desconhecida com retorno funcional, sem depender da API.
+
+O repositório continha README e licença. Os protótipos e o plano estavam em docs, com referência visual em PNG. Não havia INICIO.md versionado. A orientação de documentação centralizada substitui as fichas separadas mencionadas nas páginas 3 a 5. As decisões arquiteturais ficam no README.
+
+Backend consultado em 8012e8a, guia de integração e OpenAPI. Nenhuma operação necessária nesta etapa. FRONT-02 e FRONT-03 aguardam a integração da base.
+
+Entregues SPA com React, TypeScript estrito, Vite, React Router em Data Mode, Tailwind e Inter, automação de testes e CI, índice com 40 tarefas e instruções de desenvolvimento contínuo.
+
+- Instalação limpa com Node 24.20.0 e pnpm 10.34.10 usando `pnpm install --frozen-lockfile` aprovada. Vitest e cobertura foram alinhados à versão 5 para atender ao jest-dom.
+- Na primeira execução os testes não renderizaram as páginas filhas. Unificar as importações do roteador corrigiu a falha. Na cópia limpa, `pnpm check` aprovou tipos, lint, formatação, ambos os testes e build.
+- `pnpm test:coverage` passou com 7 de 10 linhas e 4 de 4 funções cobertas. A inicialização em principal.tsx foi verificada no navegador e ficou fora da cobertura unitária.
+- Edge com build local em 360 × 740 e 1366 × 768 confirmou [início](docs/evidencias/inicio.png), [404](docs/evidencias/404.png) e retorno com Tab e Enter, sem rolagem horizontal, erros de página ou chamadas fetch/XHR.
+- Pendente de revisão e merge pelo proprietário. Após confirmar a integração na main, reavaliar FRONT-02 e FRONT-03.

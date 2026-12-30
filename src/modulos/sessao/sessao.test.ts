@@ -9,9 +9,32 @@ import {
   sair,
   consultas,
   clientePrivado,
+  atualizarPerfil,
 } from "./sessao";
 
 const servidor = setupServer();
+it("apaga consultas municipais somente depois da confirmação do servidor", async () => {
+  servidor.use(
+    http.get(base + "contas/eu/", () => HttpResponse.json(conta)),
+    http.patch(base + "contas/eu/", async ({ request }) => {
+      const dados = (await request.json()) as { prefeitura_id: number };
+      return dados.prefeitura_id === 3
+        ? HttpResponse.json({
+            ...conta,
+            prefeitura: { id: 3, municipio: "Goiânia", uf: "GO" },
+          })
+        : HttpResponse.json({ erro: "Recusada" }, { status: 400 });
+    }),
+  );
+  await iniciar(tokens);
+  consultas.setQueryData(["chamados"], [1]);
+  await expect(atualizarPerfil({ prefeitura_id: 4 })).rejects.toMatchObject({
+    status: 400,
+  });
+  expect(consultas.getQueryData(["chamados"])).toEqual([1]);
+  await expect(atualizarPerfil({ prefeitura_id: 3 })).resolves.toBe(true);
+  expect(consultas.getQueryData(["chamados"])).toBeUndefined();
+});
 const base = "http://localhost/api/v1/";
 const tokens = { acesso: "acesso-1", renovacao: "renovacao-1" };
 const novos = { acesso: "acesso-2", renovacao: "renovacao-2" };

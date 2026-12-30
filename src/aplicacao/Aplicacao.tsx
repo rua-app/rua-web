@@ -87,6 +87,12 @@ export const rotas: RouteObject[] = [
                   .InicioCidadao,
               }),
             },
+            {
+              path: "perfil",
+              lazy: async () => ({
+                Component: (await import("@/paginas/Perfil")).Perfil,
+              }),
+            },
           ]
         : [{ index: true as const, Component: Painel }],
   })),

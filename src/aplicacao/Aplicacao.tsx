@@ -1,11 +1,10 @@
 import type { ComponentProps } from "react";
 import { Outlet, RouterProvider, type RouteObject } from "react-router";
-import { Inicio } from "@/paginas/Inicio";
-import { NaoEncontrada } from "@/paginas/NaoEncontrada";
+import { Estado } from "@/compartilhado/interface/Estado";
 import marca from "@/marca.png";
 import { SeletorTema } from "@/compartilhado/tema/SeletorTema";
 
-function Estrutura() {
+export function EstruturaAcesso() {
   return (
     <main className="grid min-h-dvh place-items-center px-4 py-8 text-center">
       <div className="w-full max-w-lg rounded-3xl bg-superficie px-5 pb-8 pt-6 shadow-sm sm:px-12">
@@ -28,10 +27,23 @@ function Estrutura() {
 export const rotas: RouteObject[] = [
   {
     path: "/",
-    Component: Estrutura,
+    Component: EstruturaAcesso,
+    hydrateFallbackElement: (
+      <Estado tipo="carregando" mensagem="Carregando página" />
+    ),
     children: [
-      { index: true, Component: Inicio },
-      { path: "*", Component: NaoEncontrada },
+      {
+        index: true,
+        lazy: async () => ({
+          Component: (await import("@/paginas/Inicio")).Inicio,
+        }),
+      },
+      {
+        path: "*",
+        lazy: async () => ({
+          Component: (await import("@/paginas/NaoEncontrada")).NaoEncontrada,
+        }),
+      },
     ],
   },
 ];

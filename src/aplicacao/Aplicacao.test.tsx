@@ -11,16 +11,16 @@ function abrir(caminho: string) {
   render(<Aplicacao roteador={roteador} />);
   return roteador;
 }
-it("apresenta o nome e a finalidade do RUA no início", () => {
+it("apresenta o nome e a finalidade do RUA no início", async () => {
   abrir("/");
-  expect(screen.getByRole("heading", { name: "RUA" })).toBeVisible();
+  expect(await screen.findByRole("heading", { name: "RUA" })).toBeVisible();
   expect(screen.getByText("Registro Urbano Aberto")).toBeVisible();
 });
 it("permite voltar ao início pelo teclado após acessar uma rota desconhecida", async () => {
   const usuario = userEvent.setup();
   const roteador = abrir("/rota/inexistente");
   expect(
-    screen.getByRole("heading", { name: "Página não encontrada" }),
+    await screen.findByRole("heading", { name: "Página não encontrada" }),
   ).toBeVisible();
   expect(screen.getByText("Erro 404")).toBeVisible();
   await usuario.tab();

@@ -62,3 +62,7 @@ Use as cores semânticas fundo, superficie, texto, acao e sobre-acao em classes 
 ## Componentes acessíveis
 
 Em src/compartilhado/interface, Campo associa o rótulo e o erro ao input. Botao usa type button por padrão e desabilita a ação quando pendente. Dialogo exige título e descrição e usa o gerenciamento de foco do Radix. Estado anuncia vazio e carregamento com status e falhas com alert. A ação de repetir é opcional.
+
+## Navegação
+
+EstruturaAcesso recebe as páginas públicas. EstruturaInterna organiza o cabeçalho, a área rolável e os destinos de Cidadão ou Gestão. A navegação inferior passa à lateral em 64rem. Cada destino recebe caminho, nome e ícone. Use carregamento sob demanda para as páginas e mantenha a autorização no backend.

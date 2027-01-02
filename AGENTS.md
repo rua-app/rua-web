@@ -2,6 +2,8 @@
 
 Trabalhe em português brasileiro. Antes de iniciar, confira status, remotos, histórico, branches e PRs. Preserve alterações locais. Atualize as referências e a main por avanço rápido.
 
+Use apenas o tema claro e siga os protótipos claros para desktop e celular, inclusive nas tarefas que mencionam tema escuro.
+
 ## Fluxo SDD
 
 1. Reconcilie TASKS.md e PROGRESSO.md com a main e os PRs. Escolha a primeira tarefa em ordem numérica sem implementação ou PR equivalente, com todas as dependências integradas e contratos disponíveis.

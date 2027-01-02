@@ -5,15 +5,18 @@ import { Area, caminhos, Painel } from "@/modulos/sessao/Area";
 import { useSessao, type Conta } from "@/modulos/sessao/sessao";
 import marca from "@/marca.png";
 import cidade from "@/cidade.jpeg";
-import { SeletorTema } from "@/compartilhado/tema/SeletorTema";
 
 export function EstruturaAcesso() {
   return (
-    <main className="mx-auto grid min-h-dvh max-w-[100rem] items-center gap-5 bg-superficie p-5 lg:grid-cols-2 lg:p-8">
+    <main className="mx-auto grid min-h-dvh max-w-[100rem] items-start gap-6 lg:items-center bg-superficie px-4 py-3 lg:grid-cols-2 lg:p-6">
       <div className="relative hidden h-full overflow-hidden rounded-3xl lg:block">
-        <img alt="" src={cidade} className="absolute size-full object-cover" />
+        <img
+          alt=""
+          src={cidade}
+          className="absolute size-full object-cover object-[71%_center]"
+        />
         <div className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-slate-950/95 via-slate-950/10 to-transparent p-12 text-white">
-          <p className="text-4xl font-bold">
+          <p className="text-[clamp(2rem,3.4vw,3rem)] leading-tight font-bold">
             Sua cidade,
             <br />
             rua por rua.
@@ -21,27 +24,26 @@ export function EstruturaAcesso() {
           <p className="mt-4">Registre um problema e acompanhe a solução.</p>
         </div>
       </div>
-      <div className="mx-auto w-full max-w-md">
-        <div className="mb-6 flex items-center gap-2">
+      <div className="mx-auto w-full max-w-[30rem] lg:max-w-[31rem] lg:py-10">
+        <div className="mb-4 flex items-center gap-3 lg:mb-14">
           <img
             src={marca}
-            width="56"
-            height="56"
-            className="rounded-full"
+            width="40"
+            height="40"
+            className="scale-150"
             alt=""
           />
-          <h1 className="text-2xl font-bold">RUA</h1>
-          <span className="text-xs font-semibold">Registro Urbano Aberto</span>
+          <h1 className="text-2xl font-bold lg:text-3xl">RUA</h1>
+          <span className="ml-auto text-xs font-semibold text-suave lg:ml-2 lg:text-sm">
+            Registro Urbano Aberto
+          </span>
         </div>
         <img
           alt=""
           src={cidade}
-          className="mb-5 aspect-[3/1] w-full rounded-2xl object-cover lg:hidden"
+          className="mb-6 aspect-video w-full rounded-2xl object-cover lg:hidden"
         />
         <Outlet />
-        <div className="mt-6 text-center">
-          <SeletorTema />
-        </div>
       </div>
     </main>
   );

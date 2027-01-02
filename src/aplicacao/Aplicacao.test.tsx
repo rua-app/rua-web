@@ -31,3 +31,20 @@ it("permite voltar ao início pelo teclado após acessar uma rota desconhecida",
   expect(await screen.findByRole("heading", { name: "RUA" })).toBeVisible();
   expect(roteador.state.location.pathname).toBe("/");
 });
+
+it("mantém o acesso claro e permite conferir a senha", async () => {
+  localStorage.setItem("rua.tema", "escuro");
+  try {
+    abrir("/");
+    const senha = await screen.findByLabelText("Senha");
+    expect(screen.queryByRole("combobox", { name: "Tema" })).toBeNull();
+    expect(document.documentElement).not.toHaveAttribute("data-tema");
+    const usuario = userEvent.setup();
+    await usuario.click(screen.getByRole("button", { name: "Mostrar senha" }));
+    expect(senha).toHaveAttribute("type", "text");
+    await usuario.click(screen.getByRole("button", { name: "Ocultar senha" }));
+    expect(senha).toHaveAttribute("type", "password");
+  } finally {
+    localStorage.removeItem("rua.tema");
+  }
+});

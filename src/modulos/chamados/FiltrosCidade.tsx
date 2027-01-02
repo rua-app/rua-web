@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { useLocation, useSearchParams } from "react-router";
+import { Search, SlidersHorizontal, ChevronRight } from "lucide-react";
+import { Link, useLocation, useSearchParams } from "react-router";
 import { clientePrivado } from "@/modulos/sessao/sessao";
 import { Botao } from "@/compartilhado/interface/Botao";
 import { Campo } from "@/compartilhado/interface/Campo";
@@ -72,26 +73,46 @@ export function FiltrosCidade({
   }
   return (
     <>
-      <div key={local.key} className="mb-5 grid gap-3">
-        <form onSubmit={buscar} className="flex flex-wrap items-end gap-2">
-          <div className="min-w-32 flex-1">
-            <Campo
-              type="search"
-              rotulo="Protocolo"
-              inputMode="numeric"
-              name="protocolo"
-              pattern="[0-9]+"
-              required
-              defaultValue={protocolo}
-            />
-          </div>
-          <Botao type="submit">Buscar</Botao>
+      <div
+        key={local.key}
+        className="mb-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2"
+      >
+        <form
+          role="search"
+          onSubmit={buscar}
+          className="flex items-center rounded-xl border border-linha bg-nuvem text-suave lg:fixed lg:z-10 lg:top-4 lg:left-[46%] lg:w-[27vw]"
+        >
+          <button
+            type="submit"
+            aria-label="Buscar"
+            className="grid size-11 place-items-center rounded-xl hover:text-acao"
+          >
+            <Search aria-hidden size={19} />
+          </button>
+          <input
+            className="min-h-11 min-w-0 flex-1 pr-3 text-sm placeholder:text-suave"
+            type="search"
+            aria-label="Protocolo"
+            placeholder="Buscar por protocolo"
+            inputMode="numeric"
+            name="protocolo"
+            pattern="[0-9]+"
+            required
+            defaultValue={protocolo}
+          />
         </form>
-        <details className="rounded-xl bg-superficie p-4">
-          <summary className="cursor-pointer font-semibold text-acao">
-            Filtros da lista
+        <h2 className="hidden text-2xl font-bold lg:block">
+          Chamados da cidade
+        </h2>
+        <details className="group contents">
+          <summary className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-acao text-white lg:border lg:border-linha lg:bg-white lg:px-4 lg:text-sm lg:font-semibold lg:text-texto lg:group-open:text-acao">
+            <SlidersHorizontal aria-hidden size={19} />
+            <span className="sr-only lg:not-sr-only">Filtros</span>
           </summary>
-          <form onSubmit={aplicar} className="mt-4 grid gap-4 sm:grid-cols-2">
+          <form
+            onSubmit={aplicar}
+            className="col-span-full mt-2 grid gap-4 rounded-2xl border border-linha p-4 sm:grid-cols-2"
+          >
             <label className="grid gap-2 text-sm font-semibold">
               Situação
               <select
@@ -148,6 +169,7 @@ export function FiltrosCidade({
         {(parametros.size > 0 || protocolo || erro) && (
           <Botao
             secundario
+            className="col-span-full"
             onClick={() => {
               avisar("");
               definir({});
@@ -157,10 +179,21 @@ export function FiltrosCidade({
           </Botao>
         )}
         {(erro || !filtros) && (
-          <p role="alert" className="text-erro">
+          <p role="alert" className="col-span-full text-erro">
             {erro || "Há parâmetros inválidos. Limpe os filtros."}
           </p>
         )}
+      </div>
+      <div className="mb-3 flex items-center justify-between text-sm font-bold lg:hidden">
+        <span>
+          {protocolo || parametros.size ? "Resultados" : "Em destaque"}
+        </span>
+        <Link
+          className="flex items-center gap-1 py-1 text-acao"
+          to="/cidadao/mapa"
+        >
+          Ver mapa <ChevronRight aria-hidden size={16} />
+        </Link>
       </div>
       {filtros && (
         <ListaChamados

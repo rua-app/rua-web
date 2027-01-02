@@ -116,3 +116,7 @@ A rota /cidadao/mapa consulta até 100 pontos autorizados por página. O botão 
 ### Referências visuais
 
 D01, D02, M01 e M13 orientam a apresentação do acesso e do painel do cidadão. O cartão Mapa da cidade contém uma ilustração local. Abra o mapa para consultar os pontos autorizados. O formulário de entrada exibe o acesso Google quando há configuração do cliente.
+
+## Meus chamados
+
+Em `/cidadao/meus`, `aba=criei` usa `meus=true` e `aba=acompanho` usa `acompanhados=true`. As duas consultas independentes permitem que o mesmo chamado público apareça nas duas listas. A ação no detalhe usa PUT ou DELETE sem corpo e atualiza o vínculo após confirmação.

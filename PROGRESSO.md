@@ -108,6 +108,12 @@ api:verificar, check e test:coverage aprovados com 53 testes e 70,92% das linhas
 
 ## FRONT-03 — Tema claro e alinhamento aos protótipos
 
-Em revisão. Dependências integradas na main (FRONT-01 a FRONT-16). Complemento solicitado pelo responsável após a FRONT-16 (PR #16 integrado em 9379106). Tema exclusivamente claro em todos os perfis, acesso com imagem da cidade e controle de senha, cabeçalho, navegação responsiva e lista de cartões conforme D01, D02, M01 e M13.
+Integrada no [PR #17](https://github.com/rua-app/rua-web/pull/17) em 49b2718. Dependências integradas na main (FRONT-01 a FRONT-16). Complemento solicitado pelo responsável após a FRONT-16 (PR #16 integrado em 9379106). Tema exclusivamente claro em todos os perfis, acesso com imagem da cidade e controle de senha, cabeçalho, navegação responsiva e lista de cartões conforme D01, D02, M01 e M13.
 
 api:verificar, check e test:coverage passaram com 53 testes e 70,07% de linhas. Novo build e Edge com API simulada após o ajuste do recorte. Sistema escuro, preferência antiga, recarga, filtro e protocolo verificados. Na página inicial em 360, 390, 768, 1024 e 1440 px e no acesso em 390 px, sem estouro horizontal ou violações detectadas pelo axe nas regras WCAG 2 A/AA e 2.1 AA. A decisão expressa por tema claro substitui a alternância da p. 6 e a referência D34. Django 8012e8a não inclui imagens, endereço ou contagem de comentários no resumo. O cartão usa ícone quando não há imagem. O desenho de mapa é ilustrativo. A busca continua por protocolo.
+
+## FRONT-17 — Meus chamados e acompanhamento
+
+Em revisão. Dependências integradas na main (FRONT-12 e FRONT-15). Abas Criei e Acompanho com totais, paginação e retorno ao ponto da lista, conforme D8 e M10. Ação no detalhe de chamado público. A mudança só é apresentada após confirmação do servidor.
+
+api:verificar, check e test:coverage passaram (56 testes, 71,38% das linhas). Edge com API simulada em celular e desktop validou ativação, recarga, falha seguida de nova tentativa, retorno à lista e preservação da autoria. No Django 8012e8a, o detalhe não expõe o vínculo. A consulta percorre a lista de acompanhados em lotes de até 100 até localizar o ID ou terminar, com custo proporcional à quantidade de páginas.

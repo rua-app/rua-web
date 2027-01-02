@@ -5,7 +5,7 @@ import { ErroApi } from "@/compartilhado/api/cliente";
 import { clientePrivado } from "@/modulos/sessao/sessao";
 import { Estado } from "@/compartilhado/interface/Estado";
 import { Botao } from "@/compartilhado/interface/Botao";
-import { CartaoChamado } from "./CartaoChamado";
+import { CartaoChamado, type Resumo } from "./CartaoChamado";
 
 export function ListaChamados({
   contaId,
@@ -66,9 +66,25 @@ export function ListaChamados({
         }
       />
     );
+  return <Resultados data={data} page={page} paginar={paginar} />;
+}
+export function Resultados({
+  data,
+  page,
+  paginar,
+  grade,
+}: {
+  data: { results: Resumo[]; next: string | null; previous: string | null };
+  page: number;
+  paginar?: (page: number) => void;
+  grade?: boolean;
+}) {
   return (
     <>
-      <ul className="grid gap-3 lg:gap-4">
+      {" "}
+      <ul
+        className={grade ? "grid gap-4 lg:grid-cols-2" : "grid gap-3 lg:gap-4"}
+      >
         {data.results.map((chamado) => (
           <li key={chamado.id}>
             <Link

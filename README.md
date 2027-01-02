@@ -108,3 +108,7 @@ O endereço ou trecho é obrigatório. Bairro, referência, CEP e posição são
 ## Registro
 
 Em /cidadao/registrar, informe a categoria, o título, a descrição e a visibilidade. A escolha entre público e privado é explícita. Preencha o endereço e envie. O servidor escolhe a secretaria. As fotos são anexadas somente depois da criação. O protocolo permanece na confirmação em caso de falha das fotos.
+
+## Mapa
+
+A rota /cidadao/mapa consulta até 100 pontos autorizados por página. O botão Carregar mapa ativa o Leaflet e solicita imagens da região ao OpenStreetMap. A lista permanece utilizável sem esse serviço. Respeite a [política de uso](https://operations.osmfoundation.org/policies/tiles/) e a [atribuição e licença ODbL](https://www.openstreetmap.org/copyright). Não faça download em massa nem armazene mapas para uso offline.

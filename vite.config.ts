@@ -15,6 +15,7 @@ export default defineConfig({
   },
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
   test: {
+    maxWorkers: 2,
     environment: "jsdom",
     coverage: { provider: "v8", include: ["src/**/*.{ts,tsx}"] },
   },

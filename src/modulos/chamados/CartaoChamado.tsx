@@ -14,7 +14,7 @@ export const situacoes = {
   ABERTO: "Aberto",
   FECHADO: "Fechado",
 };
-const cores = {
+export const cores = {
   EM_ANALISE: "bg-amber-100 text-amber-900",
   ABERTO: "bg-blue-50 text-blue-700",
   FECHADO: "bg-emerald-100 text-emerald-950",

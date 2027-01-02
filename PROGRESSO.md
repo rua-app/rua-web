@@ -114,6 +114,12 @@ api:verificar, check e test:coverage passaram com 53 testes e 70,07% de linhas. 
 
 ## FRONT-17 — Meus chamados e acompanhamento
 
-Em revisão. Dependências integradas na main (FRONT-12 e FRONT-15). Abas Criei e Acompanho com totais, paginação e retorno ao ponto da lista, conforme D8 e M10. Ação no detalhe de chamado público. A mudança só é apresentada após confirmação do servidor.
+Integrada no [PR #18](https://github.com/rua-app/rua-web/pull/18). Dependências integradas na main (FRONT-12 e FRONT-15). Abas Criei e Acompanho com totais, paginação e retorno ao ponto da lista, conforme D8 e M10. Ação no detalhe de chamado público. A mudança só é apresentada após confirmação do servidor.
 
 api:verificar, check e test:coverage passaram (56 testes, 71,38% das linhas). Edge com API simulada em celular e desktop validou ativação, recarga, falha seguida de nova tentativa, retorno à lista e preservação da autoria. No Django 8012e8a, o detalhe não expõe o vínculo. A consulta percorre a lista de acompanhados em lotes de até 100 até localizar o ID ou terminar, com custo proporcional à quantidade de páginas.
+
+## FRONT-18 — Comentários públicos no detalhe
+
+Em revisão. Dependências integradas na main (FRONT-12 e FRONT-13). Abas de andamento e participação conforme D7 e M12. Consulta paginada em ordem do servidor. Cidadãos podem publicar texto e o formulário é removido se perderem acesso.
+
+api:verificar, check e test:coverage aprovados. 59 testes, cobertura de 72,65% de linhas. Testes de permissão, paginação, texto longo e vazio. No Edge com API simulada, detectamos dois POST no clique duplo e contraste de 4,48 no selo. Após bloquear o envio de forma síncrona e ajustar as cores, duas execuções confirmaram um POST e um comentário por clique duplo, sem violações apontadas pelo axe no detalhe testado. Django 8012e8a só expõe ID, texto e data de comentário. Não há identificação do autor ou endpoint de imagem para comentários. Não há opção de arquivo para recusar.

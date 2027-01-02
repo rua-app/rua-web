@@ -120,3 +120,7 @@ D01, D02, M01 e M13 orientam a apresentação do acesso e do painel do cidadão.
 ## Meus chamados
 
 Em `/cidadao/meus`, `aba=criei` usa `meus=true` e `aba=acompanho` usa `acompanhados=true`. As duas consultas independentes permitem que o mesmo chamado público apareça nas duas listas. A ação no detalhe usa PUT ou DELETE sem corpo e atualiza o vínculo após confirmação.
+
+## Comentários
+
+A aba de comentários aparece em chamados públicos. A consulta é paginada em ordem cronológica com 20 registros por página. O POST envia somente `texto`. Uma publicação confirmada volta à página final calculada a partir da contagem e atualiza a lista. Não há repetição automática em caso de falha.

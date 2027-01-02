@@ -22,8 +22,8 @@ Os números de dependências referem-se a tarefas FRONT. Intervalos incluem os e
 | FRONT-14 | Endereço e localização opcional     | 11     | 04, 06                | Integrada  | [#14](https://github.com/rua-app/rua-web/pull/14) |
 | FRONT-15 | Registro de chamado                 | 12     | 08, 13, 14            | Integrada  | [#15](https://github.com/rua-app/rua-web/pull/15) |
 | FRONT-16 | Mapa dos chamados                   | 12     | 11, 12, 14            | Integrada  | [#16](https://github.com/rua-app/rua-web/pull/16) |
-| FRONT-17 | Meus chamados e acompanhamento      | 13     | 12, 15                | Em revisão | —                                                 |
-| FRONT-18 | Comentários                         | 13     | 12, 13                | Planejada  | —                                                 |
+| FRONT-17 | Meus chamados e acompanhamento      | 13     | 12, 15                | Integrada  | [#18](https://github.com/rua-app/rua-web/pull/18) |
+| FRONT-18 | Comentários                         | 13     | 12, 13                | Em revisão | —                                                 |
 | FRONT-19 | Central de notificações             | 14     | 12, 17                | Planejada  | —                                                 |
 | FRONT-20 | Integração da jornada do cidadão    | 14     | 09, 10, 11, 15–19     | Planejada  | —                                                 |
 | FRONT-21 | Fila da secretaria                  | 15     | 06, 11                | Planejada  | —                                                 |

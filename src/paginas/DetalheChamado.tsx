@@ -1,3 +1,4 @@
+import { Participacao } from "@/modulos/chamados/Comentarios";
 import { Acompanhamento } from "@/modulos/chamados/Acompanhamento";
 import { useState } from "react";
 import { Galeria } from "@/modulos/anexos/Galeria";
@@ -8,7 +9,7 @@ import { ErroApi } from "@/compartilhado/api/cliente";
 import { Estado } from "@/compartilhado/interface/Estado";
 import { Botao } from "@/compartilhado/interface/Botao";
 import { clientePrivado, useSessao } from "@/modulos/sessao/sessao";
-import { situacoes } from "@/modulos/chamados/CartaoChamado";
+import { situacoes, cores } from "@/modulos/chamados/CartaoChamado";
 
 const formato = new Intl.DateTimeFormat("pt-BR", {
   dateStyle: "medium",
@@ -92,11 +93,56 @@ function Conteudo({ pk }: { pk: number }) {
     return <Estado tipo="carregando" mensagem="Carregando chamado…" />;
   const { chamado, etapas } = consulta.data;
   const { localizacao } = chamado;
+  const andamento = (
+    <>
+      {!etapas.results.length ? (
+        <p>Nenhuma etapa publicada.</p>
+      ) : (
+        <ol className="grid gap-5">
+          {etapas.results.map((etapa) => (
+            <li
+              key={etapa.id}
+              className="grid gap-1 border-l-2 border-acao pl-4"
+            >
+              <strong>{etapa.orgao}</strong>
+              <DataHora valor={etapa.criado_em} />
+              <p className="whitespace-pre-wrap">{etapa.descricao}</p>
+              <Galeria origem="etapas" id={etapa.id} />
+            </li>
+          ))}
+        </ol>
+      )}
+      {(etapas.next || etapas.previous) && (
+        <div className="flex flex-wrap gap-2">
+          <Botao
+            secundario
+            disabled={!etapas.previous}
+            onClick={() => paginar(page - 1)}
+          >
+            Anteriores
+          </Botao>
+          <Botao
+            secundario
+            disabled={!etapas.next}
+            onClick={() => paginar(page + 1)}
+          >
+            Próximas
+          </Botao>
+        </div>
+      )}
+    </>
+  );
+
   return (
     <article className="grid gap-4 wrap-anywhere">
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="text-2xl font-bold">{chamado.titulo}</h1>
-        <span className="rounded-full bg-acao/10 px-3 py-1 text-sm font-semibold text-acao">
+        <span
+          className={
+            "rounded-full px-3 py-1 text-sm font-semibold " +
+            cores[chamado.status]
+          }
+        >
           {situacoes[chamado.status]}
         </span>
         {chamado.publico && conta?.perfil === "cidadao" && conta.prefeitura && (
@@ -128,41 +174,13 @@ function Conteudo({ pk }: { pk: number }) {
           </div>
         </section>
         <section className="grid gap-4 rounded-2xl border border-linha bg-superficie p-5 shadow-sm">
-          <h2 className="text-lg font-bold">Andamento oficial</h2>
-          {!etapas.results.length ? (
-            <p>Nenhuma etapa publicada.</p>
+          {chamado.publico ? (
+            <Participacao pk={pk}>{andamento}</Participacao>
           ) : (
-            <ol className="grid gap-5">
-              {etapas.results.map((etapa) => (
-                <li
-                  key={etapa.id}
-                  className="grid gap-1 border-l-2 border-acao pl-4"
-                >
-                  <strong>{etapa.orgao}</strong>
-                  <DataHora valor={etapa.criado_em} />
-                  <p className="whitespace-pre-wrap">{etapa.descricao}</p>
-                  <Galeria origem="etapas" id={etapa.id} />
-                </li>
-              ))}
-            </ol>
-          )}
-          {(etapas.next || etapas.previous) && (
-            <div className="flex flex-wrap gap-2">
-              <Botao
-                secundario
-                disabled={!etapas.previous}
-                onClick={() => paginar(page - 1)}
-              >
-                Anteriores
-              </Botao>
-              <Botao
-                secundario
-                disabled={!etapas.next}
-                onClick={() => paginar(page + 1)}
-              >
-                Próximas
-              </Botao>
-            </div>
+            <>
+              <h2 className="text-lg font-bold">Andamento oficial</h2>
+              {andamento}
+            </>
           )}
         </section>
       </div>

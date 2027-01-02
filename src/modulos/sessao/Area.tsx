@@ -1,5 +1,5 @@
 import { Navigate } from "react-router";
-import { Home, User, Plus, Map, LogOut } from "lucide-react";
+import { Home, User, Plus, Map, ClipboardList, LogOut } from "lucide-react";
 import { EstruturaInterna } from "@/aplicacao/EstruturaInterna";
 import { sair, useSessao, type Conta } from "./sessao";
 
@@ -39,6 +39,7 @@ export function Area({ perfil }: { perfil: Conta["perfil"] }) {
                 icone: Plus,
                 caminho: "/cidadao/registrar",
               },
+              { nome: "Meus", icone: ClipboardList, caminho: "/cidadao/meus" },
               { nome: "Perfil", icone: User, caminho: "/cidadao/perfil" },
             ]
           : []),

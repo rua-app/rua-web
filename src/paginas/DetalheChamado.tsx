@@ -1,3 +1,4 @@
+import { Acompanhamento } from "@/modulos/chamados/Acompanhamento";
 import { useState } from "react";
 import { Galeria } from "@/modulos/anexos/Galeria";
 import { Link, useParams, useLocation, useNavigate } from "react-router";
@@ -98,11 +99,18 @@ function Conteudo({ pk }: { pk: number }) {
         <span className="rounded-full bg-acao/10 px-3 py-1 text-sm font-semibold text-acao">
           {situacoes[chamado.status]}
         </span>
+        {chamado.publico && conta?.perfil === "cidadao" && conta.prefeitura && (
+          <Acompanhamento
+            conta={conta.id}
+            municipio={conta.prefeitura.id}
+            pk={pk}
+          />
+        )}
       </div>
       <div className="grid items-start gap-5 lg:grid-cols-2">
         <section
           aria-label="Dados do chamado"
-          className="grid gap-4 rounded-2xl bg-superficie p-5 shadow-sm"
+          className="grid gap-4 rounded-2xl border border-linha bg-superficie p-5 shadow-sm"
         >
           <p className="font-semibold text-acao">Protocolo #{chamado.id}</p>
           <p className="flex items-start gap-2 font-semibold">
@@ -119,7 +127,7 @@ function Conteudo({ pk }: { pk: number }) {
             <DataHora valor={chamado.criado_em} />
           </div>
         </section>
-        <section className="grid gap-4 rounded-2xl bg-superficie p-5 shadow-sm">
+        <section className="grid gap-4 rounded-2xl border border-linha bg-superficie p-5 shadow-sm">
           <h2 className="text-lg font-bold">Andamento oficial</h2>
           {!etapas.results.length ? (
             <p>Nenhuma etapa publicada.</p>

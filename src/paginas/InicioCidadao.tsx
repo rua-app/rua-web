@@ -1,7 +1,14 @@
 import { useSessao } from "@/modulos/sessao/sessao";
 import { FiltrosCidade } from "@/modulos/chamados/FiltrosCidade";
 import { Estado } from "@/compartilhado/interface/Estado";
-import { ArrowUpRight, Map, MapPin, Plus } from "lucide-react";
+import {
+  ClipboardList,
+  ChevronRight,
+  ArrowUpRight,
+  Map,
+  MapPin,
+  Plus,
+} from "lucide-react";
 import cidade from "@/cidade.jpeg";
 import { Link } from "react-router";
 
@@ -110,6 +117,14 @@ export function InicioCidadao() {
               <circle cx="210" cy="102" r="30" fill="var(--color-acao)" />
               <Map x="194" y="86" size={32} color="white" />
             </svg>
+          </Link>
+          <Link
+            className="mt-4 flex gap-4 items-center p-5 rounded-3xl border border-linha shadow-sm hover:shadow-md font-semibold"
+            to="/cidadao/meus?aba=acompanho"
+          >
+            <ClipboardList aria-hidden className="text-acao" />
+            Chamados que acompanho
+            <ChevronRight aria-hidden className="ml-auto text-acao" />
           </Link>
         </aside>
       </div>

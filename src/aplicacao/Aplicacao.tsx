@@ -90,6 +90,13 @@ export const rotas: RouteObject[] = [
               }),
             },
             {
+              path: "meus",
+              lazy: async () => ({
+                Component: (await import("@/paginas/MeusChamados"))
+                  .MeusChamados,
+              }),
+            },
+            {
               path: "mapa",
               lazy: async () => ({
                 Component: (await import("@/paginas/Mapa")).Mapa,

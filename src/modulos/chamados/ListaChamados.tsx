@@ -68,7 +68,7 @@ export function ListaChamados({
     );
   return (
     <>
-      <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid gap-3 lg:gap-4">
         {data.results.map((chamado) => (
           <li key={chamado.id}>
             <Link

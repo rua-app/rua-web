@@ -39,14 +39,18 @@ export function Inicio() {
   }
   return (
     <>
-      <AcessoGoogle />
-      <form onSubmit={enviar} className="grid gap-5 text-left">
+      <div className="mb-7">
         <div>
-          <h2 className="text-2xl font-bold">Que bom ter você aqui.</h2>
-          <p className="mt-1 text-sm">
+          <h2 className="text-2xl font-bold tracking-tight lg:text-[2rem] lg:leading-tight">
+            Que bom ter você aqui.
+          </h2>
+          <p className="mt-3 hidden text-suave lg:block">
             Entre para acompanhar os chamados da sua cidade.
           </p>
         </div>
+      </div>
+      <AcessoGoogle />
+      <form onSubmit={enviar} className="grid gap-5 text-left">
         {local.state?.cadastro && (
           <p role="status">Conta criada. Entre com seu e-mail e senha.</p>
         )}
@@ -69,13 +73,13 @@ export function Inicio() {
             {erro || aviso}
           </p>
         )}
-        <Botao type="submit" pendente={pendente}>
+        <Botao className="mt-5 min-h-12" type="submit" pendente={pendente}>
           {!pendente && <ArrowRight aria-hidden size={18} />}
           {pendente ? "Entrando…" : "Entrar"}
         </Botao>
         <Link
           to="/cadastro"
-          className="text-center font-semibold text-acao hover:underline"
+          className="mt-6 text-center text-sm font-semibold text-acao hover:underline"
         >
           Primeiro acesso? Crie sua conta
         </Link>

@@ -13,9 +13,12 @@
   --text-lg: 1.125rem;
   --text-2xl: 1.5rem;
   --text-4xl: 2.25rem;
-  --color-fundo: var(--color-cinza-claro);
+  --color-fundo: var(--color-branco);
   --color-superficie: var(--color-branco);
-  --color-texto: var(--color-grafite);
+  --color-texto: #102443;
+  --color-suave: #476187;
+  --color-linha: #d8e3f3;
+  --color-nuvem: #f4f8fe;
   --color-acao: var(--color-azul);
   --color-sobre-acao: var(--color-branco);
   --color-foco: var(--color-azul);
@@ -24,20 +27,18 @@
 }
 
 :root {
-  color-scheme: light;
-}
-:root[data-tema="escuro"] {
-  color-scheme: dark;
-  --color-fundo: #090f19;
-  --color-superficie: #151f30;
-  --color-texto: var(--color-branco);
-  --color-acao: #22c7ff;
-  --color-sobre-acao: #090f19;
-  --color-foco: #22c7ff;
-  --color-erro: #fca5a5;
+  color-scheme: only light;
 }
 
 @layer base {
+  select,
+  textarea,
+  input {
+    border-color: #b7cae8;
+  }
+  button:enabled {
+    cursor: pointer;
+  }
   body {
     background: var(--color-fundo);
     color: var(--color-texto);

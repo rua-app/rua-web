@@ -1,7 +1,6 @@
 import { Navigate } from "react-router";
-import { Home, User, PlusCircle, MapPin } from "lucide-react";
+import { Home, User, Plus, Map, LogOut } from "lucide-react";
 import { EstruturaInterna } from "@/aplicacao/EstruturaInterna";
-import { Botao } from "@/compartilhado/interface/Botao";
 import { sair, useSessao, type Conta } from "./sessao";
 
 export const caminhos = {
@@ -24,19 +23,20 @@ export function Area({ perfil }: { perfil: Conta["perfil"] }) {
   return (
     <EstruturaInterna
       area={perfil === "cidadao" ? "Cidadão" : "Gestão"}
+      nomeConta={conta.nome}
       identificacao={
         perfil === "cidadao" && conta.prefeitura
           ? conta.prefeitura.municipio + ", " + conta.prefeitura.uf
-          : conta.nome
+          : nomes[perfil]
       }
       destinos={[
         { nome: "Início", icone: Home, caminho: caminhos[perfil] },
         ...(perfil === "cidadao"
           ? [
-              { nome: "Mapa", icone: MapPin, caminho: "/cidadao/mapa" },
+              { nome: "Mapa", icone: Map, caminho: "/cidadao/mapa" },
               {
                 nome: "Registrar",
-                icone: PlusCircle,
+                icone: Plus,
                 caminho: "/cidadao/registrar",
               },
               { nome: "Perfil", icone: User, caminho: "/cidadao/perfil" },
@@ -44,9 +44,14 @@ export function Area({ perfil }: { perfil: Conta["perfil"] }) {
           : []),
       ]}
       acoes={
-        <Botao secundario onClick={sair}>
-          Sair
-        </Botao>
+        <button
+          onClick={sair}
+          title="Sair"
+          aria-label="Sair"
+          className="grid size-9 place-items-center rounded-xl text-suave hover:bg-nuvem lg:size-12"
+        >
+          <LogOut size={19} aria-hidden />
+        </button>
       }
     />
   );

@@ -105,3 +105,9 @@ api:verificar, check e test:coverage aprovados com 51 testes e 71,82% das linhas
 Em revisão. Dependências integradas na main (FRONT-11, FRONT-12 e FRONT-14). Leaflet e React Leaflet sob demanda, marcadores, ficha, lista paginada e alternativa em caso de falha. O Vitest usa dois processos simultâneos para limitar o consumo de memória.
 
 api:verificar, check e test:coverage aprovados com 53 testes e 70,92% das linhas. Coordenadas ausentes, troca de município e provedor indisponível cobertos. Edge com API simulada carregou nove blocos do mapa e Enter abriu a ficha do protocolo 1042. O Django 8012e8a fornece ID, situação, categoria e coordenadas no mapa. A validação visual usou dados simulados, sem teste integrado com o Django nesta etapa. Reavaliar o provedor antes de publicação em produção.
+
+## FRONT-03 — Tema claro e alinhamento aos protótipos
+
+Em revisão. Dependências integradas na main (FRONT-01 a FRONT-16). Complemento solicitado pelo responsável após a FRONT-16 (PR #16 integrado em 9379106). Tema exclusivamente claro em todos os perfis, acesso com imagem da cidade e controle de senha, cabeçalho, navegação responsiva e lista de cartões conforme D01, D02, M01 e M13.
+
+api:verificar, check e test:coverage passaram com 53 testes e 70,07% de linhas. Novo build e Edge com API simulada após o ajuste do recorte. Sistema escuro, preferência antiga, recarga, filtro e protocolo verificados. Na página inicial em 360, 390, 768, 1024 e 1440 px e no acesso em 390 px, sem estouro horizontal ou violações detectadas pelo axe nas regras WCAG 2 A/AA e 2.1 AA. A decisão expressa por tema claro substitui a alternância da p. 6 e a referência D34. Django 8012e8a não inclui imagens, endereço ou contagem de comentários no resumo. O cartão usa ícone quando não há imagem. O desenho de mapa é ilustrativo. A busca continua por protocolo.

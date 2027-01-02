@@ -55,9 +55,9 @@ Use `api` de `@/compartilhado/api/cliente` com os caminhos completos do contrato
 - Imagens exigem download autenticado. O detalhe do chamado não enumera os IDs das imagens. Notificações não têm stream nem push.
 - Administração dispõe de órgãos, categorias e indicadores. O esquema não expõe listagem de usuários ou consulta de auditoria.
 
-## Identidade e temas
+## Identidade visual
 
-Use as cores semânticas fundo, superficie, texto, acao e sobre-acao em classes Tailwind. A escala de espaçamento parte de 4 px e a tipografia Inter usa rem. O foco de teclado tem contorno de 3 px e afastamento de 4 px. O seletor adota o sistema por padrão, acompanha mudanças e guarda a preferência em rua.tema. O CSS respeita prefers-reduced-motion.
+Use as cores semânticas fundo, superficie, texto, acao e sobre-acao em classes Tailwind. A escala de espaçamento parte de 4 px e a tipografia Inter usa rem. O foco de teclado tem contorno de 3 px e afastamento de 4 px. O RUA usa apenas o tema claro, independentemente da preferência do dispositivo. O CSS respeita prefers-reduced-motion.
 
 ## Componentes acessíveis
 
@@ -112,3 +112,7 @@ Em /cidadao/registrar, informe a categoria, o título, a descrição e a visibil
 ## Mapa
 
 A rota /cidadao/mapa consulta até 100 pontos autorizados por página. O botão Carregar mapa ativa o Leaflet e solicita imagens da região ao OpenStreetMap. A lista permanece utilizável sem esse serviço. Respeite a [política de uso](https://operations.osmfoundation.org/policies/tiles/) e a [atribuição e licença ODbL](https://www.openstreetmap.org/copyright). Não faça download em massa nem armazene mapas para uso offline.
+
+### Referências visuais
+
+D01, D02, M01 e M13 orientam a apresentação do acesso e do painel do cidadão. O cartão Mapa da cidade contém uma ilustração local. Abra o mapa para consultar os pontos autorizados. O formulário de entrada exibe o acesso Google quando há configuração do cliente.

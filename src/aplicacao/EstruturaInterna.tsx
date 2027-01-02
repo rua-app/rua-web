@@ -17,6 +17,7 @@ interface Propriedades {
   identificacao?: string;
   nomeConta?: string;
   acoes?: ReactNode;
+  avisos?: ReactNode;
 }
 
 export function EstruturaInterna({
@@ -25,6 +26,7 @@ export function EstruturaInterna({
   identificacao,
   nomeConta,
   acoes,
+  avisos,
 }: Propriedades) {
   const { key } = useLocation();
   const posicoes = useRef(new Map<string, number>());
@@ -66,6 +68,7 @@ export function EstruturaInterna({
           </span>
         )}
         <div className="ml-auto flex shrink-0 items-center gap-2 lg:max-w-[22%] lg:gap-3">
+          {avisos}
           {nomeConta && (
             <>
               <span className="grid size-9 shrink-0 place-items-center rounded-full bg-blue-50 font-bold text-acao text-xs lg:size-11 lg:text-sm">

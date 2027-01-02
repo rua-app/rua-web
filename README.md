@@ -124,3 +124,7 @@ Em `/cidadao/meus`, `aba=criei` usa `meus=true` e `aba=acompanho` usa `acompanha
 ## Comentários
 
 A aba de comentários aparece em chamados públicos. A consulta é paginada em ordem cronológica com 20 registros por página. O POST envia somente `texto`. Uma publicação confirmada volta à página final calculada a partir da contagem e atualiza a lista. Não há repetição automática em caso de falha.
+
+## Central de notificações
+
+`/cidadao/notificacoes` e o sino compartilham a consulta por conta e município. A leitura é explícita, com PATCH de `lida: true`. A API fornece a mensagem, o protocolo e a data. A aplicação percorre a caixa em blocos de 100, remove IDs repetidos e filtra as não lidas localmente.

@@ -99,3 +99,9 @@ api:verificar, check e test:coverage aprovados com 48 testes e 69,98% das linhas
 Em revisão. Dependências integradas na main (FRONT-08, FRONT-13 e FRONT-14). Abertura em duas etapas no celular e em formulário único no desktop, com visibilidade explícita, endereço, fotos e confirmação do protocolo.
 
 api:verificar, check e test:coverage aprovados com 51 testes e 71,82% das linhas. Falta de cobertura e interrupção simuladas. Edge com Django 8012e8a preservou os campos ao voltar e redimensionar. Duplo clique produziu uma criação sem GPS, protocolo 4, e foto visível no detalhe. A API não possui chave de idempotência. Se a criação ficar sem confirmação, o formulário bloqueia nova tentativa e orienta conferir a lista.
+
+## FRONT-16 — Mapa dos chamados
+
+Em revisão. Dependências integradas na main (FRONT-11, FRONT-12 e FRONT-14). Leaflet e React Leaflet sob demanda, marcadores, ficha, lista paginada e alternativa em caso de falha. O Vitest usa dois processos simultâneos para limitar o consumo de memória.
+
+api:verificar, check e test:coverage aprovados com 53 testes e 70,92% das linhas. Coordenadas ausentes, troca de município e provedor indisponível cobertos. Edge com API simulada carregou nove blocos do mapa e Enter abriu a ficha do protocolo 1042. O Django 8012e8a fornece ID, situação, categoria e coordenadas no mapa. A validação visual usou dados simulados, sem teste integrado com o Django nesta etapa. Reavaliar o provedor antes de publicação em produção.

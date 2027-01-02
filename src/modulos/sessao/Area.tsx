@@ -1,3 +1,4 @@
+import { Sino } from "@/modulos/notificacoes/Sino";
 import { Navigate } from "react-router";
 import { Home, User, Plus, Map, ClipboardList, LogOut } from "lucide-react";
 import { EstruturaInterna } from "@/aplicacao/EstruturaInterna";
@@ -24,6 +25,12 @@ export function Area({ perfil }: { perfil: Conta["perfil"] }) {
     <EstruturaInterna
       area={perfil === "cidadao" ? "Cidadão" : "Gestão"}
       nomeConta={conta.nome}
+      avisos={
+        perfil === "cidadao" &&
+        conta.prefeitura && (
+          <Sino conta={conta.id} municipio={conta.prefeitura.id} />
+        )
+      }
       identificacao={
         perfil === "cidadao" && conta.prefeitura
           ? conta.prefeitura.municipio + ", " + conta.prefeitura.uf

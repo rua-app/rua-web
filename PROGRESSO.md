@@ -120,6 +120,12 @@ api:verificar, check e test:coverage passaram (56 testes, 71,38% das linhas). Ed
 
 ## FRONT-18 — Comentários públicos no detalhe
 
-Em revisão. Dependências integradas na main (FRONT-12 e FRONT-13). Abas de andamento e participação conforme D7 e M12. Consulta paginada em ordem do servidor. Cidadãos podem publicar texto e o formulário é removido se perderem acesso.
+Integrada no [PR #19](https://github.com/rua-app/rua-web/pull/19). Dependências integradas na main (FRONT-12 e FRONT-13). Abas de andamento e participação conforme D7 e M12. Consulta paginada em ordem do servidor. Cidadãos podem publicar texto e o formulário é removido se perderem acesso.
 
 api:verificar, check e test:coverage aprovados. 59 testes, cobertura de 72,65% de linhas. Testes de permissão, paginação, texto longo e vazio. No Edge com API simulada, detectamos dois POST no clique duplo e contraste de 4,48 no selo. Após bloquear o envio de forma síncrona e ajustar as cores, duas execuções confirmaram um POST e um comentário por clique duplo, sem violações apontadas pelo axe no detalhe testado. Django 8012e8a só expõe ID, texto e data de comentário. Não há identificação do autor ou endpoint de imagem para comentários. Não há opção de arquivo para recusar.
+
+## FRONT-19 — Central de notificações
+
+Em revisão. Dependências integradas na main (FRONT-12 e FRONT-17). Sino com contador, seleção de todas ou não lidas, ação de leitura e retorno do detalhe ao filtro. Referências D10 e M11.
+
+api:verificar, check e test:coverage aprovados. 61 testes, cobertura de 73,53% das linhas. Cenários de página adicional, troca de conta, caixa vazia, erro e confirmação. No Edge simulado, a leitura atualizou o sino, um chamado com 404 permitiu voltar à seleção e o axe não reportou violações em 320 px. O Django 8012e8a não fornece filtro de leitura, total separado ou título e imagem do chamado na notificação. A contagem exata percorre todas as páginas com custo proporcional ao volume. Sem push.

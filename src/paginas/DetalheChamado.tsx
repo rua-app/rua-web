@@ -29,7 +29,15 @@ export function DetalheChamado() {
   const navegar = useNavigate();
   return (
     <>
-      {local.state?.origem === "lista" ? (
+      {local.state?.origem === "notificacoes" ? (
+        <button
+          className="mb-4 flex min-h-11 items-center gap-2 font-semibold text-acao"
+          onClick={() => navegar(-1)}
+        >
+          <ArrowLeft aria-hidden size={18} />
+          Voltar às notificações
+        </button>
+      ) : local.state?.origem === "lista" ? (
         <button
           className="mb-4 inline-flex min-h-11 items-center gap-2 font-semibold text-acao"
           onClick={() => navegar(-1)}
